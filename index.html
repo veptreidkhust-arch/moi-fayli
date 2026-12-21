@@ -745,6 +745,28 @@ textarea.field{height:auto;padding:10px 14px}
 :root[data-mat=matte] .tbg{background-color:rgb(var(--gl) / .95);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px var(--edge),0 10px 30px rgba(0,0,0,.2)}
 :root[data-mat=matte] .lens{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .lit::after{display:none!important;animation:none!important}
+
+/* ---------- Christmas theme ---------- */
+.wp-xmas,.wp-xmas svg{position:absolute;inset:0;width:100%;height:100%}
+.snowcv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+:root[data-xmas="1"]{--gl:244 236 255}
+:root[data-xmas="1"][data-theme="dark"]{--gl:64 48 98}
+@media (prefers-color-scheme:dark){:root[data-xmas="1"]:not([data-theme="light"]){--gl:64 48 98}}
+:root[data-xmas="1"][data-accent]{--accent:#c58bff}
+:root[data-xmas="1"] .fold{filter:hue-rotate(158deg) saturate(.95) brightness(1.12) drop-shadow(0 2px 4px rgba(60,30,110,.3))}
+:root[data-xmas="1"] #desk .cat,:root[data-xmas="1"] .cat{background:linear-gradient(180deg,rgba(214,176,246,.62),rgba(146,118,214,.5));box-shadow:inset 0 0 0 1.6px rgba(255,255,255,.75),inset 0 1px 0 rgba(255,255,255,.9),0 10px 24px rgba(70,40,130,.3)}
+:root[data-xmas="1"] #desk .cat .cn,:root[data-xmas="1"] #desk .cat .cs{color:#fff;text-shadow:0 1px 6px rgba(50,20,100,.5)}
+:root[data-xmas="1"] .tbg,:root[data-xmas="1"] #win{box-shadow:inset 0 0 0 1.4px rgba(255,255,255,.6),inset 0 1px 0 rgba(255,255,255,.8),0 0 26px rgba(197,139,255,.32),0 10px 30px rgba(60,30,120,.28)}
+:root[data-xmas="1"] .btn.pri,:root[data-xmas="1"] .onbbtn{background:linear-gradient(180deg,#e0b8ff,#a874e8)}
+/* Christmas: menu buttons as glossy lavender tiles with white rim (like the reference) */
+:root[data-xmas="1"] .tab .ti,:root[data-xmas="1"] .vtab .fico{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(180deg,#cfa8f2,#8f78d6);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85),inset 0 1px 0 rgba(255,255,255,.9),0 3px 10px rgba(70,40,130,.3);color:#fff}
+:root[data-xmas="1"] .tab:not(.on) .ti{color:#fff}
+:root[data-xmas="1"] .tab .ti svg{color:#fff}
+:root[data-xmas="1"] .vtab .fold{filter:brightness(0) invert(1);width:24px;height:auto}
+:root[data-xmas="1"] .vtab.add .fico{background:linear-gradient(180deg,rgba(207,168,242,.7),rgba(143,120,214,.7))}
+:root[data-xmas="1"] .tab.on .ti,:root[data-xmas="1"] .vtab.on .fico{background:linear-gradient(180deg,#e7c4ff,#a57ae8);box-shadow:inset 0 0 0 2px #fff,0 0 18px rgba(214,160,255,.8),0 3px 12px rgba(70,40,130,.35)}
+:root[data-xmas="1"] .lens{background:transparent;box-shadow:none}
+:root[data-xmas="1"] .tab .lab{color:#fff;text-shadow:0 1px 4px rgba(50,20,100,.5)}
 /* ---------- sheets, menus, controls ---------- */
 .tile{width:44px;height:44px;border-radius:26%;flex:none;display:grid;place-items:center;font:700 11px var(--font);letter-spacing:.03em;color:#fff;
   background:linear-gradient(180deg,color-mix(in srgb,var(--c) 72%,#fff),var(--c));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.12),0 1px 3px rgba(0,0,0,.2);overflow:hidden}
@@ -891,6 +913,7 @@ const WIMG={"l1": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
 let LANG='uk',LOC='uk-UA';
 const LANGS=[['uk','🇺🇦','Українська','uk-UA'],['en','🇬🇧','English','en-GB'],['de','🇦🇹','Deutsch (Österreich)','de-AT']];
 const D={
+'Новорічна тема увімкнена':['Christmas theme on','Weihnachtsdesign aktiviert'],'Новорічну тему вимкнено':['Christmas theme off','Weihnachtsdesign deaktiviert'],'Новорічна тема':['Christmas theme','Weihnachtsdesign'],'Увімкнено':['On','Ein'],
 'Створіть профіль, щоб почати.':['Create a profile to get started.','Erstellen Sie ein Profil, um zu beginnen.'],
 'Мої':['My','Meine'],'Підтвердити':['Confirm','Bestätigen'],'Невірний пароль':['Wrong password','Falsches Passwort'],'Введіть пароль':['Enter the password','Passwort eingeben'],'Показати пароль':['Show password','Passwort anzeigen'],
 'Створіть профіль і введіть пароль, щоб почати.':['Create a profile and enter the password to begin.','Erstellen Sie ein Profil und geben Sie das Passwort ein, um zu beginnen.'],
@@ -1214,7 +1237,7 @@ function onbAnim(done){
   const w=document.querySelector('.onbw');
   if(!w||matchMedia('(prefers-reduced-motion:reduce)').matches||!document.body.animate){done();return}
   const card=w.querySelector('.onbc'),tl=w.querySelector(".kA"),br=w.querySelector(".kB");
-  const cr=card.getBoundingClientRect(),cx=cr.left+cr.width/2,cy=cr.top+cr.height/2,S=132;
+  const cr=card.getBoundingClientRect(),vt=Math.max(cr.top,0),vb=Math.min(cr.bottom,innerHeight),cx=cr.left+cr.width/2,cy=(vt+vb)/2,S=132;
   w.classList.add('go');
   card.querySelector('.onbin').animate([{opacity:1,filter:'blur(0)'},{opacity:0,filter:'blur(6px)'}],{duration:380,fill:'forwards'});
   const ov=document.createElement('div');ov.className='onb-fx';ov.setAttribute('aria-hidden','true');
@@ -1242,6 +1265,46 @@ function onbAnim(done){
     setTimeout(done,1000);
     ov.animate([{opacity:1},{opacity:1,offset:.9},{opacity:0}],{duration:2700,fill:'forwards'}).onfinish=()=>ov.remove()};
   setTimeout(()=>{if(document.body.contains(w))done()},4000)}
+/* ---------- New Year / Christmas theme ---------- */
+function xmasWall(){
+  const stars=Array.from({length:46},(_,i)=>{const x=(i*263%1200),y=(i*97%360),r=.8+((i*7)%3)*.5;return `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${.35+((i*13)%6)/10}"><animate attributeName="opacity" values=".3;1;.3" dur="${2.4+(i%5)*.7}s" repeatCount="indefinite" begin="${(i%7)*.4}s"/></circle>`}).join('');
+  const pine=(x,y,s,o)=>`<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}"><path d="M0-150 40-80H18L55-20H22L66 50H-66L-22-20H-55L-18-80H-40Z" fill="#2c2457"/><path d="M0-150 40-80H18L55-20H22L66 50H-66L-22-20H-55L-18-80H-40Z" fill="url(#xs)" opacity=".5"/></g>`;
+  const lights=[[620,520],[660,560],[700,530],[740,570],[780,545]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="5" fill="${['#ffd9a0','#ffb1d6','#b9d8ff','#fff3c4','#ffc4a8'][i]}"><animate attributeName="opacity" values="1;.35;1" dur="${1.6+i*.3}s" repeatCount="indefinite"/></circle>`).join('');
+  return `<div class="wp wp-xmas"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="xk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1d5e"/><stop offset=".38" stop-color="#7d4ab8"/><stop offset=".66" stop-color="#e17ab5"/><stop offset=".86" stop-color="#ffb7a0"/><stop offset="1" stop-color="#ffe0c2"/></linearGradient>
+  <radialGradient id="xg" cx=".5" cy=".62" r=".5"><stop offset="0" stop-color="#fff2d0" stop-opacity=".9"/><stop offset="1" stop-color="#ffb7a0" stop-opacity="0"/></radialGradient>
+  <linearGradient id="xs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="xh1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6d9ff"/><stop offset="1" stop-color="#b9a4e8"/></linearGradient>
+  <linearGradient id="xh2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6efff"/><stop offset="1" stop-color="#cdbcf2"/></linearGradient></defs>
+  <rect width="1200" height="800" fill="url(#xk)"/><rect width="1200" height="800" fill="url(#xg)"/>${stars}
+  <path d="M-50 520C150 450 280 500 430 470S700 420 880 470 1120 450 1250 480V800H-50Z" fill="#6f55b0" opacity=".55"/>
+  ${pine(120,560,.9,.9)}${pine(230,585,.65,.85)}${pine(1060,570,1,.9)}${pine(960,590,.7,.85)}${pine(1150,600,.8,.9)}
+  <path d="M-50 600C160 540 340 590 560 560S900 520 1250 570V800H-50Z" fill="url(#xh1)"/>
+  ${pine(430,640,.7,.95)}${pine(520,655,.5,.9)}${lights}
+  <path d="M-50 690C180 640 420 700 640 670S1000 630 1250 680V800H-50Z" fill="url(#xh2)"/>
+  <path d="M-50 760C220 730 500 770 760 745S1050 735 1250 760V800H-50Z" fill="#fff" opacity=".95"/></svg></div>`}
+let SNOW=null;
+function snowStop(){if(SNOW){cancelAnimationFrame(SNOW.raf);SNOW.cv&&SNOW.cv.remove();SNOW=null}}
+function snowStart(){
+  snowStop();
+  if(!set.xmas||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const w=$('#wall');if(!w)return;
+  const cv=document.createElement('canvas');cv.className='snowcv';cv.setAttribute('aria-hidden','true');w.appendChild(cv);
+  const g=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2);
+  let W=0,H=0;const fl=[];
+  const size=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)};size();
+  const n=Math.round(Math.min(110,W*H/6500));
+  for(let i=0;i<n;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.6,v:.25+Math.random()*.9,p:Math.random()*6.28,a:.45+Math.random()*.5});
+  const S={cv,raf:0};SNOW=S;
+  addEventListener('resize',size);
+  function frame(){
+    if(SNOW!==S)return;
+    g.clearRect(0,0,W,H);
+    for(const f of fl){f.y+=f.v;f.p+=.012;f.x+=Math.sin(f.p)*.35;
+      if(f.y>H+6){f.y=-6;f.x=Math.random()*W}
+      g.globalAlpha=f.a;g.fillStyle='#fff';g.shadowColor='rgba(255,255,255,.9)';g.shadowBlur=f.r*2.5;g.beginPath();g.arc(f.x,f.y,f.r,0,6.2832);g.fill()}
+    g.globalAlpha=1;S.raf=requestAnimationFrame(frame)}
+  frame()}
 /* ---------- swipe along the menus (bottom: left/right, left: up/down) ---------- */
 (function(){
   let sw=null,swipedAt=0;
@@ -1528,6 +1591,7 @@ const I={
  share:'<path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',
  copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
  move:'<path d="M5 12h14M13 6l6 6-6 6"/>',down:'<path d="M12 4v11M7 11l5 5 5-5"/><path d="M5 20h14"/>',
+ tree:'<path d="M12 3l4.5 6.5h-2.7L17.5 15H6.5l3.7-5.5H7.5z"/><path d="M12 15v5.5"/><path d="M9 20.5h6"/>',
  edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',bin:'<path d="M4.5 7h15"/><path d="M9.5 7V5.3A1.3 1.3 0 0 1 10.8 4h2.4a1.3 1.3 0 0 1 1.3 1.3V7"/><path d="M6.3 7l.9 11.3a2 2 0 0 0 2 1.7h5.6a2 2 0 0 0 2-1.7L17.7 7"/><path d="M10 10.5v6M12 10.5v6M14 10.5v6"/>',trash:'<path d="M5 7h14M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>',
  check:'<path d="m5 12 5 5 9-10"/>',close:'<path d="M6 6l12 12M18 6 6 18"/>',minus:'<path d="M5 12h14"/>',zoom:'<path d="M7 17 17 7M9 7h8v8"/>',
  grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
@@ -1544,7 +1608,7 @@ const ic=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="no
 const icf=(s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${I.folder}</svg>`;
 
 /* ---------- settings ---------- */
-const DEF={lang:null,theme:'auto',mat:'glass',accent:'blue',wall:'l1',menu:null,view:'icons',nav:'lens',profile:null};
+const DEF={xmas:false,lang:null,theme:'auto',mat:'glass',accent:'blue',wall:'l1',menu:null,view:'icons',nav:'lens',profile:null};
 let set={...DEF};
 try{Object.assign(set,JSON.parse(localStorage.getItem('moi-faily-set')||'{}'))}catch(e){}
 if(set.view==='cols')set.view='catalog';
@@ -1567,6 +1631,7 @@ const GOLD={
  'gold-l':{'au-bg':'#fff1d0',au1:'#ffd166',au2:'#ff9e5e',au3:'#fff4c2',au4:'#e8b04a'},
  'gold-d':{'au-bg':'#120e08',au1:'#8f5d12',au2:'#5c2e0b',au3:'#a8801f',au4:'#3b2209'}};
 function wallHTML(kind){
+  if(set.xmas)return xmasWall();
   if(!WIMG[kind])kind='l1';
   return `<div class="wp wp-img" style="background-image:url(${WIMG[kind]})"></div>`}
 function wallHTMLold(kind){
@@ -1592,7 +1657,7 @@ function wallHTMLold(kind){
     <path class="r2" d="M-50 620L110 520L260 600L430 500L600 610L790 520L960 620L1250 510V800H-50Z"/>
     <path class="r3" d="M-50 690L140 610L300 680L500 590L700 690L880 620L1060 700L1250 620V800H-50Z"/>
     <path class="r4" d="M-50 760L200 700L420 750L650 690L880 760L1100 710L1250 750V800H-50Z"/></svg></div>`}
-function applyWall(){lastSky=skyNow();$('#wall').innerHTML=wallHTML(set.wall)}
+function applyWall(){lastSky=skyNow();$('#wall').innerHTML=wallHTML(set.wall);snowStart()}
 
 /* ---------- theme, material, accent ---------- */
 /* one accent that follows the wallpaper: dominant colour of the chosen picture */
@@ -1628,9 +1693,9 @@ function wallLight(){
   const f=set.theme==='light'?1.25:set.theme==='dark'?-.35:dayFactor();
   const wb=set.theme==='light'?1.14:set.theme==='dark'?.5:+(.5+.64*f).toFixed(3),
         ws=set.theme==='light'?1.15:set.theme==='dark'?.88:+(.88+.27*f).toFixed(3);
-  root.style.setProperty('--wb',wb);root.style.setProperty('--ws',ws);root.dataset.wl=wb<.85?'dark':'light'}
+  root.style.setProperty('--wb',wb);root.style.setProperty('--ws',ws);root.dataset.wl=(set.xmas||wb<.85)?'dark':'light'}
 function applySet(){
-  applyTheme();root.dataset.mat=set.mat;root.dataset.accent=set.accent;
+  applyTheme();root.dataset.xmas=set.xmas?'1':'';root.dataset.mat=set.mat;root.dataset.accent=set.accent;
   applyWall();applyAuto();saveSet();syncNav()}
 
 /* ---------- storage (IndexedDB, in-memory fallback) ---------- */
@@ -1809,7 +1874,7 @@ function settingsHTML(){
   const row=(a,i,l,s,cls='')=>`<button class="mi ${cls}" data-a="${a}">${ic(i)}<span class="mt">${l}${s?`<small>${s}</small>`:''}</span></button>`;
   return `<div class="pcard"><span class="avatar">${esc((p.name||'?').trim().charAt(0).toUpperCase())}</span><div class="pt"><div class="pn">${esc(p.name||'Без імені')}</div><div class="rm">Профіль на цьому пристрої</div></div></div>
     <div class="stats"><div class="stat"><b>${cats().length}</b><span>категорій</span></div><div class="stat"><b>${S.files.length}</b><span>файлів</span></div><div class="stat"><b>${fmt(tot)}</b><span>разом</span></div></div>
-    <div class="sech">Вигляд</div><div class="lcard">${row('appear','sliders','Вигляд і фон','Тема, матеріал, акцент, шпалери')}${row('appearnav','grid','Стиль меню','Внизу і зліва: Glass Lens, Hop, Liquid Notch, Name Pill')}</div>
+    <div class="sech">Вигляд</div><div class="lcard">${row('appear','sliders','Вигляд і фон','Тема, матеріал, акцент, шпалери')}${row('xmas','tree','Новорічна тема',set.xmas?'Увімкнено':'Вимкнено')}${row('appearnav','grid','Стиль меню','Внизу і зліва: Glass Lens, Hop, Liquid Notch, Name Pill')}</div>
     <div class="sech">Мова</div><div class="lcard">${row('langopen','grid','Мова',esc(langName(LANG)))}</div>
     <div class="sech">Синхронізація</div><div class="lcard">${row('syncopen','share','Синхронізація між пристроями',esc(syncStatus()))}</div>
     <div class="sech">Профіль</div><div class="lcard">${row('pname','edit','Змінити ім’я')}${S.files.some(f=>f.example)?row('rmex','trash','Видалити приклади файлів'):''}${row('logout','move','Вийти з профілю','Файли залишаться на пристрої','danger')}</div>`}
@@ -2145,7 +2210,10 @@ function finishOnb(){
     set.profile={name:n,created:Date.now()};saveSet();
     $('#onb').hidden=true;$('#onb').innerHTML='';document.body.classList.remove('onboarding');onbBusy=false;
     S.tab='home';S.loc={t:'home'};render();syncNav();toast('Вітаємо, '+n+'!')};
-  onbAnim(fin)}
+  // close the keyboard and let the layout settle, so the corners meet in the true centre of the card
+  const ae=document.activeElement;if(ae&&ae.blur)ae.blur();
+  window.scrollTo(0,0);const ob=$('#onb');if(ob)ob.scrollTop=0;
+  setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>onbAnim(fin))),ae&&ae.tagName==='INPUT'?380:0)}
 
 /* ---------- events ---------- */
 /* light runs along the outline of the active-menu shape of the current style */
@@ -2211,6 +2279,7 @@ document.addEventListener('click',async e=>{
    case 'do':{const f=fileById(d.f);if(d.close)closeSheet();if(f)await ACT[d.do](f);break}
    case 'bulk':bulk(d.b);break;
    case 'tbmore':moreMenu();break;
+   case 'xmas':set.xmas=!set.xmas;applySet();render();toast(set.xmas?'Новорічна тема увімкнена':'Новорічну тему вимкнено');break;
    case 'appear':closeSheet();openAppear();break;
    case 'appearnav':closeSheet();openAppear(true);break;
    case 'set':set[d.k]=d.v;applySet();syncAppear();break;
