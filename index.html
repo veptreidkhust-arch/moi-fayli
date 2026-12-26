@@ -298,7 +298,7 @@ svg.fold{filter:drop-shadow(0 3px 5px rgba(20,60,0,.32))}
 /* ---------- bottom menu: four styles (Glass Lens, Hop, Liquid Notch, Name Pill) ---------- */
 @property --nx{syntax:'<length-percentage>';inherits:true;initial-value:0px}
 .tabbar{--s:1;--ti:calc(44px * var(--s));--tia:calc(44px * var(--s));--lift:0px;--nr:0px;--ny:0px;--nx:0px;
-  position:absolute;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(460px,calc(100% - 28px));height:calc(64px * var(--s));
+  position:absolute;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(5px + env(safe-area-inset-bottom,0px));width:min(460px,calc(100% - 28px));height:calc(64px * var(--s));
   display:flex;align-items:center;padding:0 calc(6px * var(--s));transition:--nx .4s cubic-bezier(.3,1.25,.5,1)}
 .tabbar.mini{position:relative;display:flex;left:auto;bottom:auto;transform:none;width:100%;--s:.6;margin:24px 0 6px;pointer-events:none}
 .tbg{position:absolute;inset:0;border-radius:calc(32px * var(--s));background:var(--glass-strong);
@@ -767,6 +767,225 @@ textarea.field{height:auto;padding:10px 14px}
 :root[data-xmas="1"] .tab.on .ti,:root[data-xmas="1"] .vtab.on .fico{background:linear-gradient(180deg,#e7c4ff,#a57ae8);box-shadow:inset 0 0 0 2px #fff,0 0 18px rgba(214,160,255,.8),0 3px 12px rgba(70,40,130,.35)}
 :root[data-xmas="1"] .lens{background:transparent;box-shadow:none}
 :root[data-xmas="1"] .tab .lab{color:#fff;text-shadow:0 1px 4px rgba(50,20,100,.5)}
+
+/* ---------- Orb Jump: docked bar with a smooth notch, a coloured ball with the tab icon hops between tabs ---------- */
+.orb,.tbs{display:none}
+.tabbar[data-s=orb]{box-sizing:border-box;height:calc(68px * var(--s))}
+.tabbar[data-s=orb] .tbg{border-radius:0;box-shadow:none!important;-webkit-mask:none;mask:none}
+:is(.tabbar,.side)[data-s=orb] .tbs{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+:is(.tabbar,.side)[data-s=orb] .tbs path{fill:none;stroke:color-mix(in srgb,var(--ink) 16%,var(--edge));stroke-width:1.2;stroke-linejoin:round}
+.tabbar[data-s=orb] .tab{flex-direction:column;padding-top:calc(10px * var(--s))}
+.tabbar[data-s=orb] .tab.on .ti{opacity:0;transform:none}
+.tabbar[data-s=orb] .tab.on .ti::before{display:none}
+.tabbar[data-s=orb] .tab.on .tl{display:block;position:absolute;left:2px;right:2px;bottom:calc(8px * var(--s));text-align:center;overflow:hidden;text-overflow:ellipsis;
+  font:700 calc(10.5px * var(--s)) var(--font);letter-spacing:.01em;color:var(--accent-t,var(--accent));animation:lblin .3s .26s both}
+.tabbar.mini[data-s=orb] .tab.on .tl{display:none}
+@keyframes lblin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+:is(.tabbar,.side)[data-s=orb] .orb{display:grid;place-items:center;position:absolute;left:0;top:0;z-index:3;pointer-events:none;
+  width:calc(50px * var(--s));height:calc(50px * var(--s));margin:calc(-25px * var(--s)) 0 0 calc(-25px * var(--s));border-radius:50%;transform-origin:50% 100%;will-change:transform;
+  color:color-mix(in srgb,#000 80%,var(--accent));
+  background:radial-gradient(circle at 34% 26%,#fff 0,color-mix(in srgb,#fff 58%,var(--accent)) 14%,var(--accent) 52%,color-mix(in srgb,#000 24%,var(--accent)) 100%);
+  box-shadow:inset 0 -5px 10px color-mix(in srgb,#000 28%,transparent),inset 0 3px 7px rgba(255,255,255,.6),0 0 18px color-mix(in srgb,var(--accent) 75%,transparent),0 6px 22px color-mix(in srgb,var(--accent) 45%,transparent)}
+:is(.tabbar,.side)[data-s=orb] .orb::before{content:"";position:absolute;inset:-34px;border-radius:50%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 70%,transparent),color-mix(in srgb,var(--accent) 24%,transparent) 55%,transparent);filter:blur(10px);opacity:.9}
+:is(.tabbar,.side)[data-s=orb] .orb.lit::before{animation:bloomp 1s cubic-bezier(.2,.7,.3,1)}
+.oi{display:grid;place-items:center}
+.oi.pop{animation:oipop .32s cubic-bezier(.3,1.6,.5,1)}
+@keyframes oipop{0%{transform:scale(.35) rotate(-24deg);opacity:0}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.tabbar[data-s=orb] .tab.on .tl,.oi.pop{animation:none}}
+
+/* ---------- Rail Ball: labels under icons, a recessed groove with dimples, a chrome ball rolls to the chosen tab ---------- */
+.rail,.rring,.ball{display:none}
+.tabbar[data-s=rail]{--ti:calc(30px * var(--s));--tia:calc(30px * var(--s));box-sizing:border-box;height:calc(92px * var(--s))}
+.tabbar[data-s=rail] .tbg{border-radius:calc(28px * var(--s));-webkit-mask:none;mask:none}
+.tabbar[data-s=rail] .tab{flex-direction:column;justify-content:flex-start;align-items:center;gap:calc(3px * var(--s));padding-top:calc(11px * var(--s));align-self:flex-start;height:calc(92px * var(--s))}
+.tabbar[data-s=rail] .tab .tl{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;font:600 calc(10.5px * var(--s)) var(--font);letter-spacing:.01em;transition:color .25s,text-shadow .25s}
+.tabbar[data-s=rail] .tab.on .tl{font-weight:700;color:var(--accent-t,var(--accent));text-shadow:0 0 10px color-mix(in srgb,var(--accent) 70%,transparent)}
+.tabbar[data-s=rail] .tab.on .ti{transform:none;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--accent) 80%,transparent))}
+.tabbar[data-s=rail] .tab::after{content:"";position:absolute;left:50%;top:calc(73px * var(--s));width:calc(22px * var(--s));height:calc(9px * var(--s));margin-left:calc(-11px * var(--s));border-radius:50%;
+  background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);pointer-events:none}
+:root[data-xmas="1"] .tabbar[data-s=rail] .tab .ti{width:calc(30px * var(--s));height:calc(30px * var(--s));border-radius:calc(10px * var(--s))}
+.tabbar[data-s=rail] .rail{display:block;position:absolute;left:calc(12px * var(--s));right:calc(12px * var(--s));top:calc(66px * var(--s));height:calc(22px * var(--s));border-radius:calc(11px * var(--s));z-index:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.08));box-shadow:inset 0 2px 5px rgba(0,0,0,.35),inset 0 -1px 0 rgba(255,255,255,.28)}
+:root[data-theme=dark] .tabbar[data-s=rail] .rail{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.22));box-shadow:inset 0 2px 6px rgba(0,0,0,.7),inset 0 -1px 0 rgba(255,255,255,.09)}
+.tabbar[data-s=rail] .rring{display:block;position:absolute;left:0;top:calc(77px * var(--s));width:calc(130px * var(--s));height:calc(24px * var(--s));margin:calc(-12px * var(--s)) 0 0 calc(-65px * var(--s));border-radius:50%;z-index:1;pointer-events:none;
+  border:1px solid color-mix(in srgb,var(--accent) 65%,transparent);box-shadow:0 0 12px color-mix(in srgb,var(--accent) 45%,transparent);opacity:0}
+.rring.go{animation:rring .7s ease-out}
+@keyframes rring{0%{transform:scale(.15);opacity:.95}100%{transform:scale(1);opacity:0}}
+:is(.tabbar,.side)[data-s=rail] .ball{display:block;position:absolute;left:0;top:0;z-index:3;pointer-events:none;width:calc(30px * var(--s));height:calc(30px * var(--s));margin:calc(-15px * var(--s)) 0 0 calc(-15px * var(--s));border-radius:50%;will-change:transform;
+  background:radial-gradient(ellipse 70% 45% at 50% 96%,color-mix(in srgb,var(--accent) 65%,#fff),transparent 70%),radial-gradient(circle at 34% 26%,#fff 0,#e3e6ec 12%,#9aa0ac 50%,#3d424c 100%);
+  box-shadow:0 4px 8px rgba(0,0,0,.5),0 0 18px color-mix(in srgb,var(--accent) 55%,transparent),inset 0 -2px 4px rgba(0,0,0,.35),inset 0 1px 2px rgba(255,255,255,.8)}
+.ball .bp{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:conic-gradient(from 0deg,transparent 0 38%,rgba(0,0,0,.22) 42% 48%,transparent 52% 88%,rgba(255,255,255,.18) 92% 96%,transparent 100%)}
+@media (prefers-reduced-motion:reduce){.rring.go{animation:none}}
+
+/* phones: windows sit on the bottom edge of the screen */
+@media (max-width:759px){.win:not(.max){bottom:0;border-radius:26px 26px 0 0}}
+
+/* calendar: swipe an entry left to delete */
+.evw{position:relative;border-radius:20px;overflow:hidden}
+.evw .ev{position:relative;z-index:1;touch-action:pan-y;transition:transform .3s cubic-bezier(.3,1,.4,1)}
+.evw.drag .ev{transition:none}
+.evx{position:absolute;right:0;top:0;bottom:0;width:0;overflow:hidden;border:0;padding:0;border-radius:0 20px 20px 0;background:linear-gradient(180deg,#ff6a60,#e3281d);color:#fff;display:grid;place-items:center;cursor:pointer;transition:width .3s cubic-bezier(.3,1,.4,1)}
+.evw.drag .evx{transition:none}
+.evx svg{width:22px;height:22px;flex:none}
+
+/* shredder waste: curled strips with printed lines, torn ends, loose crumbs */
+.shr-strip{border-radius:1px;box-shadow:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.13),transparent 28%,rgba(255,255,255,.75) 52%,rgba(0,0,0,.14)),repeating-linear-gradient(180deg,transparent 0 6px,rgba(70,80,100,.3) 6px 7.2px),var(--tint,#f4f6f9);
+  filter:drop-shadow(0 .5px 0 rgba(0,0,0,.22))}
+.shr-strip.fold{background:linear-gradient(90deg,rgba(0,0,0,.14),transparent 28%,rgba(255,255,255,.45) 52%,rgba(0,0,0,.16)),#6fd36d}
+.shr-bit{position:absolute;top:0;opacity:0;border-radius:.5px;background:#f1f3f7;box-shadow:0 0 0 .4px rgba(0,0,0,.2)}
+.shr-bit.fold{background:#7bdc78}
+
+/* shredder: white unit for the light theme (black stays for the dark theme) */
+.shr-ov.lt .shr-top{background:linear-gradient(180deg,#ffffff,#eceef2 55%,#d3d7df);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.2)}
+.shr-ov.lt .shr-panel{background:linear-gradient(180deg,#f6f7fa,#e0e3e9);box-shadow:inset 0 1px 0 #fff,0 1px 0 rgba(0,0,0,.07)}
+.shr-ov.lt .shr-slot{background:linear-gradient(180deg,#0b0c0f,#2a2c33);box-shadow:inset 0 2px 3px #000,0 1px 0 rgba(255,255,255,.9)}
+.shr-ov.lt .shr-leds i,.shr-ov.lt .shr-leds i.shr-led{background:#c3c7cf;box-shadow:inset 0 1px 1px rgba(0,0,0,.35),0 0 0 .5px rgba(0,0,0,.15)}
+.shr-ov.lt .shr-leds i.shr-led.on{background:var(--accent,#0a84ff);box-shadow:0 0 8px 1px var(--accent,#0a84ff)}
+.shr-ov.lt .shr-leds i.shr-led2{background:#3ddc66;box-shadow:0 0 6px 1px rgba(61,220,102,.7)}
+.shr-ov.lt .shr-front{background:linear-gradient(180deg,#fcfcfe 0%,#e7e9ef 45%,#cdd1d9 100%);box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(0,0,0,.22),0 12px 20px rgba(0,0,0,.22)}
+.shr-ov.lt .shr-front:before{background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.85) 34%,transparent 48%)}
+.shr-ov.lt .shr-ins,.shr-ov.lt .shr-sw b{color:rgba(30,33,42,.66)}
+.shr-ov.lt .shr-sw s{background:linear-gradient(180deg,#7d828d,#a9aeb8);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.shr-ov.lt .shr-teeth{background:repeating-linear-gradient(90deg,#3b3e46 0 3px,#8d929c 3px 6px)}
+.shr-ov.lt .shr-cap{background:linear-gradient(100deg,#ffffff,#e6e9ee 60%,#cdd1d9);box-shadow:inset 1px 0 0 #fff,inset 0 1px 0 #fff,0 0 0 .5px rgba(0,0,0,.22)}
+.shr-ov.lt .shr-cap:after{background:linear-gradient(90deg,rgba(255,255,255,.9),transparent)}
+.shr-ov.lt .shr-binb{background:linear-gradient(180deg,rgba(110,125,150,.3),rgba(80,95,120,.45))}
+.shr-ov.lt .shr-strip:not(.fold){filter:drop-shadow(0 .5px 0 rgba(0,0,0,.35))}
+
+/* ---------- side menu: Orb Jump and Rail Ball (vertical) ---------- */
+.side[data-s=orb] .lens,.side[data-s=rail] .lens{display:none}
+.vbar.noact .orb,.vbar.noact .ball,.vbar.noact .rring{display:none!important}
+.side[data-s=orb]{--gut:44px}
+.body.has-side[data-s=orb] .content{padding-left:119px}
+@media (min-width:760px){.body.has-side[data-s=orb] .content{padding-left:125px}}
+.side[data-s=orb] .tbg{border-radius:0;box-shadow:none!important;-webkit-mask:none;mask:none}
+.side[data-s=orb] .vtab.on .fico{opacity:0;box-shadow:none;transform:none}
+.side[data-s=orb] .vtab.on .fico::before{display:none}
+.side[data-s=orb] .orb{transform-origin:0 50%}
+.side[data-s=rail]{--vw:86px}.side[data-s=rail].open{--vw:190px}
+@media (min-width:760px){.side[data-s=rail]{--vw:92px}.side[data-s=rail].open{--vw:262px}}
+.side[data-s=rail] .vbar{padding-right:34px}
+.body.has-side[data-s=rail] .content{padding-left:105px}
+@media (min-width:760px){.body.has-side[data-s=rail] .content{padding-left:117px}}
+.side[data-s=rail] .rail{display:block;position:absolute;top:8px;bottom:8px;right:8px;width:22px;border-radius:11px;z-index:0;
+  background:linear-gradient(90deg,rgba(0,0,0,.2),rgba(0,0,0,.08));box-shadow:inset 2px 0 5px rgba(0,0,0,.35),inset -1px 0 0 rgba(255,255,255,.28)}
+:root[data-theme=dark] .side[data-s=rail] .rail{background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,.22));box-shadow:inset 2px 0 6px rgba(0,0,0,.7),inset -1px 0 0 rgba(255,255,255,.09)}
+.side[data-s=rail] .vtab::after{content:"";position:absolute;top:50%;right:-21px;width:8px;height:12px;margin-top:-6px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);pointer-events:none}
+.side[data-s=rail] .vtab.add::after{display:none}
+.side[data-s=rail] .rring{display:block;position:absolute;left:0;top:0;width:24px;height:130px;margin:-65px 0 0 -12px;border-radius:50%;z-index:1;pointer-events:none;opacity:0;
+  border:1px solid color-mix(in srgb,var(--accent) 65%,transparent);box-shadow:0 0 12px color-mix(in srgb,var(--accent) 45%,transparent)}
+.side[data-s=rail] .vtab.on .fico{background:none;box-shadow:none;transform:none;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--accent) 80%,transparent))}
+.side[data-s=orb] .orb::before{inset:-16px;filter:blur(8px)}
+
+/* ---------- category page: framed central pane with a heading and the files (macOS 27) ---------- */
+.pane{display:flex;flex-direction:column;border-radius:30px;padding:8px;min-height:min(64vh,580px);
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 42%),var(--glass-strong);
+  backdrop-filter:blur(var(--blur)) saturate(var(--sat));-webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat));
+  box-shadow:inset 0 1px 0 var(--hi),inset 0 0 0 1px var(--edge),0 18px 40px rgba(0,0,0,.2)}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 10px 12px}
+.phl{min-width:0;display:flex;flex-direction:column;gap:2px}
+.ph h2{margin:0;font:750 27px/1.1 var(--font);letter-spacing:-.022em;overflow-wrap:anywhere}
+.ph small{color:var(--muted);font:500 13px var(--font)}
+.phr{display:flex;align-items:center;gap:8px;margin-left:auto}
+.ph .sortchip{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;background:var(--fill);color:var(--ink);font:600 13px var(--font);padding:0 12px;height:34px;cursor:pointer;white-space:nowrap}
+.pane .crumbs{margin:0 0 4px -8px}
+.pbody{flex:1;min-width:0;border-radius:22px;padding:14px 10px;background:color-mix(in srgb,var(--surface) 46%,transparent);box-shadow:inset 0 1px 3px rgba(0,0,0,.16),inset 0 0 0 1px var(--line)}
+.pane.cat .pbody{padding:0;overflow:hidden}
+.pane .colv{border-radius:22px;box-shadow:none;background:none;height:max(340px,calc(100dvh - 340px))}
+.pbody .empty{padding:40px 12px}
+.pane .igrid{grid-template-columns:repeat(auto-fill,minmax(86px,1fr))}
+.pbody>.lcard{background:none;box-shadow:none;padding:0 2px}
+.ph{min-width:0}
+.phr{flex-wrap:wrap;justify-content:flex-end;max-width:100%}
+.ph .sortchip+.seg{margin-left:0}
+.pbody{box-sizing:border-box;width:100%;max-width:100%}.pane .colv{margin:0;max-width:100%;width:100%;box-sizing:border-box}
+
+/* category page: the central pane stretches to the right edge and sits right next to the side menu */
+.body.has-side .content{padding-left:71px;padding-right:6px;padding-top:10px}
+.body.has-side[data-s=hop] .content{padding-left:99px}
+.body.has-side[data-s=notch] .content{padding-left:87px}
+.body.has-side[data-s=orb] .content{padding-left:99px}
+.body.has-side[data-s=rail] .content{padding-left:97px}
+@media (min-width:760px){
+  .body.has-side .content{padding-left:83px}
+  .body.has-side[data-s=orb] .content{padding-left:105px}
+  .body.has-side[data-s=rail] .content{padding-left:103px}
+  .body.menu-open .content{padding-left:calc(5px + 236px + 14px)}
+}
+
+/* switch with a square knob, a warm glow on its edge and pixel dust (Christmas theme row) */
+.tgl{position:relative;flex:none;width:64px;height:34px;margin-left:auto;border-radius:12px;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.03)),var(--fill);
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.18),inset 0 0 0 1px var(--line);transition:box-shadow .45s}
+.tgl.on{box-shadow:inset 0 2px 4px rgba(0,0,0,.18),inset 0 0 0 1px var(--line),10px 0 26px -6px color-mix(in srgb,var(--accent) 75%,transparent)}
+.tgl .knob{position:absolute;left:2px;top:2px;width:30px;height:30px;border-radius:9px;background:linear-gradient(180deg,#fff,#ecebea);
+  box-shadow:0 2px 6px rgba(0,0,0,.28),inset 0 1px 0 #fff;transition:transform .45s cubic-bezier(.3,1.3,.5,1),box-shadow .4s}
+.tgl.on .knob{transform:translateX(30px);box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 14px color-mix(in srgb,var(--accent) 60%,transparent)}
+.tgl .knob::after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .35s;
+  background:linear-gradient(90deg,transparent 50%,color-mix(in srgb,var(--accent) 55%,#fff) 72%,var(--accent) 100%);box-shadow:inset -2px 0 0 color-mix(in srgb,var(--accent) 55%,#fff)}
+.tgl.on .knob::after{opacity:1}
+.pxl{position:absolute;left:50%;top:50%;width:3px;height:3px;background:#2d2d30;pointer-events:none;opacity:0}
+
+/* pane header: one compact row, no extra text */
+.ph{flex-wrap:nowrap;align-items:center;gap:8px;padding:2px 4px 8px 8px}
+.phl{flex:1 1 auto;min-width:0}
+.ph h2{font:750 19px/1.15 var(--font);letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phr{flex:none;flex-wrap:nowrap;gap:6px}
+.ph .seg{padding:2px;gap:0}
+.ph .seg button{min-height:26px;padding:3px 8px}
+.ph .sortchip{width:30px;height:30px;padding:0;justify-content:center}
+.ph .sortchip span{display:none}
+.pane{padding:6px;border-radius:26px}
+.pane .crumbs{margin:0 0 1px -8px;font-size:12px}
+.pane .crumbs button,.pane .crumbs .cur{padding:2px 6px}
+.pbody{padding:12px 8px;border-radius:20px}
+
+/* ---------- registration: e-mail, code boxes, verified check ---------- */
+.onbc .onbin h2.c,.onbc .onbin p.c{text-align:center;margin-left:0;margin-right:0}
+.onbc .grab{width:60px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--ink) 30%,transparent);margin:-24px auto 22px}
+.onbc .fld .field.nopad{padding-left:16px;padding-right:16px}
+.onbc .mailb{color:var(--ink);font-weight:650;overflow-wrap:anywhere}
+.onblink{border:0;background:none;color:var(--accent);font:650 13px var(--font);cursor:pointer;padding:4px 6px}
+.onblink.b{color:var(--ink)}
+.onblink:disabled{color:var(--muted);cursor:default;font-weight:500}
+.otp{position:relative;display:flex;justify-content:center;gap:10px;margin:20px 0 10px}
+.otp .ob{display:grid;place-items:center;width:58px;height:66px;border-radius:20px;font:600 30px/1 var(--font);color:var(--ink);
+  background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.02)),color-mix(in srgb,var(--ink) 6%,transparent);
+  box-shadow:inset 0 0 0 1px var(--edge),inset 0 -6px 10px rgba(0,0,0,.14),0 6px 14px rgba(0,0,0,.14);transition:box-shadow .2s,transform .2s}
+.otp .ob.on{box-shadow:inset 0 0 0 1.5px var(--accent),0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent),inset 0 -6px 10px rgba(0,0,0,.14)}
+.otp .ob:not(:empty){transform:translateY(-1px)}
+.otpin{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;background:none;caret-color:transparent;color:transparent}
+.otp.bad .ob{box-shadow:inset 0 0 0 1.5px #ff453a,0 0 0 4px rgba(255,69,58,.2)}
+.otp.shake{animation:otpshake .5s}
+@keyframes otpshake{0%,100%{transform:none}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.vwrap{display:grid;place-items:center;margin:26px 0 12px}
+.vc{position:relative;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03)),color-mix(in srgb,var(--ink) 7%,transparent);
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#fff 55%,var(--edge)),0 10px 30px rgba(0,0,0,.2);transition:background .5s,box-shadow .5s}
+.vc svg{position:absolute;inset:0;width:100%;height:100%}
+.vspin circle{fill:none;stroke:color-mix(in srgb,var(--ink) 45%,transparent);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:70 207;transform-origin:50% 50%;animation:vspin .9s linear infinite}
+@keyframes vspin{to{transform:rotate(360deg)}}
+.vok .vspin{opacity:0;transition:opacity .2s}
+.vchk path{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:70;stroke-dashoffset:70}
+.vok .vchk path{animation:vdraw .45s .2s ease-out forwards}
+@keyframes vdraw{to{stroke-dashoffset:0}}
+.vok .vc{background:radial-gradient(circle at 35% 25%,#7fe6a3,#34c759 55%,#1f9d45);box-shadow:inset 0 0 0 1.5px #9df0b9,0 0 0 8px rgba(52,199,89,.16),0 12px 34px rgba(52,199,89,.45);animation:vpop .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes vpop{0%{transform:scale(.86)}100%{transform:none}}
+.onb-mail{position:fixed;top:max(12px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;width:min(360px,calc(100% - 24px));padding:12px 16px;border-radius:22px;
+  background:var(--glass-strong);-webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat));backdrop-filter:blur(var(--blur)) saturate(var(--sat));box-shadow:inset 0 0 0 1px var(--edge),0 14px 34px rgba(0,0,0,.3);color:var(--ink)}
+.onb-mail .mi2{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--accent);color:#fff;flex:none}
+.onb-mail .mtx{display:flex;flex-direction:column;min-width:0}
+.onb-mail small{color:var(--muted);font-size:12px}
+.onb-mail b{font:700 24px/1.15 var(--font);letter-spacing:.18em}
+
+/* macOS 27: transparent-matte frosted glass + softer big corners on panes, windows, registration, banner */
+:root{--grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.45'/></svg>")}
+.pane,.onbc .onbg,.onb-mail,.calcard{background-image:var(--grain),linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.03) 45%);background-blend-mode:soft-light,normal;-webkit-backdrop-filter:blur(46px) saturate(1.25);backdrop-filter:blur(46px) saturate(1.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1px var(--edge),0 14px 40px rgba(0,0,0,.18)}
+.pane{border-radius:32px}
+.onb-mail{border-radius:26px}
+.pane .pbody{background-image:var(--grain);background-blend-mode:soft-light;box-shadow:inset 0 0 0 1px var(--edge),inset 0 2px 8px rgba(0,0,0,.08)}
+@media (max-width:759px){.win:not(.max){border-radius:30px 30px 0 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 -10px 40px rgba(0,0,0,.2)}}
 /* ---------- sheets, menus, controls ---------- */
 .tile{width:44px;height:44px;border-radius:26%;flex:none;display:grid;place-items:center;font:700 11px var(--font);letter-spacing:.03em;color:#fff;
   background:linear-gradient(180deg,color-mix(in srgb,var(--c) 72%,#fff),var(--c));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.12),0 1px 3px rgba(0,0,0,.2);overflow:hidden}
@@ -926,7 +1145,7 @@ const D={
 'Файл у корзині на 14 днів':['File moved to Trash for 14 days','Datei 14 Tage im Papierkorb'],'У корзині на 14 днів':['In Trash for 14 days','14 Tage im Papierkorb'],'Подію переміщено до корзини':['Event moved to Trash','Ereignis in den Papierkorb verschoben'],
 'Файли зберігатимуться в корзині 14 днів.':['Files will be kept in Trash for 14 days.','Dateien bleiben 14 Tage im Papierkorb.'],'Подію можна відновити з корзини протягом 14 днів.':['The event can be restored from Trash within 14 days.','Das Ereignis kann 14 Tage lang aus dem Papierkorb wiederhergestellt werden.'],
 'Видалено':['Deleted','Gelöscht'],
-'файлів':['files','Dateien'],'файли':['files','Dateien'],'файл':['file','Datei'],'подій:':['events:','Ereignisse:'],'весь':['all','ganz'],'день':['day','tägig'],
+'файлів':['files','Dateien'],'Введіть електронну пошту, щоб створити профіль.':["Enter your e-mail to create a profile.", "Geben Sie Ihre E-Mail ein, um ein Profil zu erstellen."],'Електронна пошта':["E-mail", "E-Mail"],'Надіслати код':["Send code", "Code senden"],'Ми надішлемо код із 4 цифр. Файли зберігаються лише на цьому пристрої.':["We will send a 4-digit code. Files stay on this device only.", "Wir senden einen 4-stelligen Code. Dateien bleiben nur auf diesem Gerät."],'Налаштувати надсилання листів':["Set up e-mail sending", "E-Mail-Versand einrichten"],'Введіть код':["Enter your code", "Code eingeben"],'Ми надіслали 4 цифри на пошту':["We sent 4 digits to", "Wir haben 4 Ziffern gesendet an"],'Перевірка почнеться, щойно ви закінчите.':["It checks itself once you finish.", "Die Prüfung startet, sobald Sie fertig sind."],'Не прийшов код?':["Didn’t get the code?", "Code nicht erhalten?"],'Надіслати знову':["Resend", "Erneut senden"],'Надіслати знову через':["Resend in", "Erneut senden in"],'← Інша пошта':["← Different e-mail", "← Andere E-Mail"],'Перевіряємо…':["Checking…", "Wird geprüft…"],'Секунду.':["One moment.", "Einen Moment."],'Підтверджено':["Verified", "Bestätigt"],'Все готово.':["You’re all set.", "Alles bereit."],'Код підтвердження':["Verification code", "Bestätigungscode"],'Режим демо: пошту ще не підключено':["Demo mode: e-mail is not connected yet", "Demomodus: E-Mail noch nicht verbunden"],'Невірний код. Спробуйте ще раз.':["Wrong code. Try again.", "Falscher Code. Versuchen Sie es erneut."],'Код застарів. Надішліть новий.':["The code expired. Request a new one.", "Der Code ist abgelaufen. Fordern Sie einen neuen an."],'Забагато спроб. Надішліть новий код.':["Too many attempts. Request a new code.", "Zu viele Versuche. Neuen Code anfordern."],'Введіть правильну адресу пошти':["Enter a valid e-mail address", "Geben Sie eine gültige E-Mail-Adresse ein"],'Не вдалося надіслати лист. Перевірте налаштування пошти.':["Could not send the e-mail. Check the mail settings.", "E-Mail konnte nicht gesendet werden. Prüfen Sie die Einstellungen."],'Надсилання листів':["E-mail sending", "E-Mail-Versand"],'Безкоштовний сервіс EmailJS. У шаблоні листа використайте змінні {{to_email}} і {{code}}.':["Free EmailJS service. Use the variables {{to_email}} and {{code}} in the e-mail template.", "Kostenloser Dienst EmailJS. Verwenden Sie im Vorlagentext {{to_email}} und {{code}}."],'Зберегти':["Save", "Speichern"],'Збережено':["Saved", "Gespeichert"],'← Назад':["← Back", "← Zurück"],'Код надіслано знову':["Code sent again", "Code erneut gesendet"],'папка':['folder','Ordner'],'папки':['folders','Ordner'],'папок':['folders','Ordner'],'файли':['files','Dateien'],'файл':['file','Datei'],'подій:':['events:','Ereignisse:'],'весь':['all','ganz'],'день':['day','tägig'],
 'Грудень':['December','Dezember'],'Неділя':['Sunday','Sonntag'],'Понеділок':['Monday','Montag'],'Вівторок':['Tuesday','Dienstag'],'Середа':['Wednesday','Mittwoch'],'Четвер':['Thursday','Donnerstag'],"П’ятниця":['Friday','Freitag'],'Субота':['Saturday','Samstag'],
 'Січень':['January','Januar'],'Лютий':['February','Februar'],'Березень':['March','März'],'Квітень':['April','April'],'Травень':['May','Mai'],'Червень':['June','Juni'],'Липень':['July','Juli'],'Серпень':['August','August'],'Вересень':['September','September'],'Жовтень':['October','Oktober'],'Листопад':['November','November'],
 'Тема, матеріал, акцент, шпалери':['Theme, material, accent, wallpaper','Design, Material, Akzent, Hintergrund'],'Змінити ім’я':['Change name','Namen ändern'],'залишаться на пристрої':['stay on the device','bleiben auf dem Gerät'],
@@ -992,7 +1211,7 @@ const D={
 'Скасувати':['Cancel','Abbrechen'],'Скопіювати текст':['Copy text','Text kopieren'],'Сортування':['Sort','Sortierung'],'Сортувати':['Sort','Sortieren'],'Список справ':['To-do list','Aufgabenliste'],
 'Спочатку виберіть файли':['Select files first','Wählen Sie zuerst Dateien aus'],'Спробуйте іншу назву або частину слова.':['Try another name or part of a word.','Versuchen Sie einen anderen Namen oder Wortteil.'],'Створити акаунт':['Create account','Konto erstellen'],'Створити й додати файли пізніше':['Create now, add files later','Jetzt erstellen, Dateien später hinzufügen'],'Створити':['Create','Erstellen'],
 'Створіть профіль, і всі документи будуть у порядку: по категоріях, з пошуком і недавніми файлами.':['Create a profile and keep all your documents in order: by category, with search and recent files.','Erstellen Sie ein Profil und halten Sie alle Dokumente in Ordnung: nach Kategorien, mit Suche und zuletzt verwendeten Dateien.'],
-'Стиль меню (внизу і зліва)':['Menu style (bottom and left)','Menüstil (unten und links)','Стиль меню'],'Стиль меню':['Menu style','Menüstil'],'Внизу і зліва: Glass Lens, Hop, Liquid Notch, Name Pill':['Bottom and left: Glass Lens, Hop, Liquid Notch, Name Pill','Unten und links: Glass Lens, Hop, Liquid Notch, Name Pill'],
+'Стиль меню (внизу і зліва)':['Menu style (bottom and left)','Menüstil (unten und links)','Стиль меню'],'Стиль меню':['Menu style','Menüstil'],'Внизу і зліва: Glass Lens, Hop, Liquid Notch, Name Pill, Orb Jump, Rail Ball':['Bottom and left: Glass Lens, Hop, Liquid Notch, Name Pill, Orb Jump, Rail Ball','Unten und links: Glass Lens, Hop, Liquid Notch, Name Pill, Orb Jump, Rail Ball'],
 'Стовпчики':['Columns','Spalten'],'Сторінка':['Page','Seite'],'Страховка авто':['Car insurance','Kfz-Versicherung'],'Сфотографувати документ':['Photograph a document','Dokument fotografieren'],'Сьогодні':['Today','Heute'],'сьогодні':['today','heute'],
 'Таблиця':['Spreadsheet','Tabelle'],'Текст скопійовано':['Text copied','Text kopiert'],'Текст':['Text','Text'],'Тема':['Theme','Design'],'Тут ще порожньо':['Nothing here yet','Hier ist noch nichts'],'Увійти':['Sign in','Anmelden'],
 'Усі файли й підпапки стануть категорією':['All files and subfolders become a category','Alle Dateien und Unterordner werden zu einer Kategorie'],'Файл видалено':['File deleted','Datei gelöscht'],'Файл переміщено до':['File moved to','Datei verschoben nach'],'Файл':['File','Datei'],
@@ -1069,7 +1288,7 @@ function shredFx(el,kind){
       const vw=innerWidth,vh=innerHeight,R=Math.random;
       const mw=Math.min(236,vw*.62),mh=mw*.72,mx=vw/2-mw/2,my=vh-mh-Math.max(110,vh*.18);
       const hh=mh*.42,binTop=hh-4,binH=mh-binTop;
-      const ov=document.createElement('div');ov.className='shr-ov';ov.setAttribute('aria-hidden','true');
+      const ov=document.createElement('div');ov.className='shr-ov '+(isDarkUI()?'dk':'lt');ov.setAttribute('aria-hidden','true');
       ov.innerHTML=`<div class="shr-floor" style="left:${mx-10}px;top:${my+mh-6}px;width:${mw+20}px"></div>
       <div class="shr-scene" style="left:${mx}px;top:${my}px;width:${mw}px;height:${mh}px">
         <div class="shr-binb" style="top:${binTop}px;height:${binH}px"></div>
@@ -1106,21 +1325,41 @@ function shredFx(el,kind){
         const sh=[];for(let i=0;i<14;i++)sh.push({transform:`translate(${(i%2?-1:1)*(1.2+R()*1.2)}px,${(R()-.5)*1.5}px)`});sh.push({transform:'translate(0,0)'});
         unit.animate(sh,{duration:DUR*.62+120,easing:'linear'});
         if(navigator.vibrate)try{navigator.vibrate([14,30,14,30,14])}catch(e){}
-        const n=Math.round(mw*.8/5.5),sw=(mw*.74)/n,L=Math.min(binH*.62,ph*.95),floor=binH-8;
+        const n=Math.round(mw*.8/4.6),sw=(mw*.74)/n,L=Math.min(binH*.62,ph*.95),floor=binH-8,fold=kind==='folder';
+        const mk=(left,w,h,cls)=>{const s=document.createElement('i');s.className='shr-strip'+(fold?' fold':'')+(cls||'');
+          const zig=`polygon(0 0,100% 0,100% ${94+R()*5}%,${55+R()*30}% 100%,${25+R()*25}% ${93+R()*6}%,0 ${96+R()*4}%)`;
+          s.style.cssText=`left:${left}px;width:${w}px;height:${h}px;clip-path:${zig};-webkit-clip-path:${zig};background-position:0 0,0 ${-Math.round(R()*100)}px,0 0`;
+          if(!fold&&R()<.12)s.style.setProperty('--tint',R()<.5?'#dbe7ff':'#fff0d2');
+          out.appendChild(s);return s};
         for(let i=0;i<n;i++){
-          const s=document.createElement('i');s.className='shr-strip'+(kind==='folder'?' fold':'');
-          const w=Math.max(2.6,sw-1);
-          s.style.cssText=`left:${mw*.13+i*sw}px;width:${w}px;height:${L}px`;out.appendChild(s);
-          const dx=(R()-.5)*(mw*.14),rest=floor-L*.34-R()*8,rz=(R()-.5)*70,rx=R()*40,cu=(R()<.5?-1:1)*(8+R()*22),fs=.34+R()*.1;
-          const g=DUR*.62,t0=i*(g*.8/n)*.0+0,dl=200+i*14+R()*50;
+          const w=Math.max(2.3,sw*(.7+R()*.55)),cx=mw*.13+i*sw+(R()-.5)*sw*.5,x01=(cx-mw*.5)/(mw*.5);
+          const short=R()<.22,Lv=short?L*(.3+R()*.3):L*(.72+R()*.28);
+          const s=mk(cx,w,Lv,short?' bit':'');
+          const fs=.2+R()*.22,hp=1-Math.min(1,Math.abs(x01)),z=(R()-.5)*16,
+            dx=(R()-.5)*mw*.2-x01*mw*.03,rest=floor-Lv*fs-hp*binH*.2*(.55+R()*.45)-R()*4,
+            rz=(R()-.5)*(short?170:85),rx=R()*55+(short?45:0),cu=(R()<.5?-1:1)*(10+R()*38),dl=180+i*11+R()*70,sway=(R()-.5)*7;
+          const T=(x,y,a,b,c,sy)=>`translate3d(${x}px,${y}px,${z*(y/ (rest||1))}px) rotateZ(${a}deg) rotateX(${b}deg) rotateY(${c}deg) scaleY(${sy})`;
           s.animate([
-            {opacity:1,transform:`translate3d(0,0,0) scaleY(0)`,offset:0},
-            {opacity:1,transform:`translate3d(${(R()-.5)*2}px,0,0) scaleY(1)`,offset:.32,easing:'ease-in'},
-            {opacity:1,transform:`translate3d(${dx*.25}px,${(rest)*.35}px,0) rotateZ(${rz*.3}deg) rotateY(${cu*.5}deg)`,offset:.6,easing:'ease-in'},
-            {opacity:1,transform:`translate3d(${dx}px,${rest}px,0) rotateZ(${rz}deg) rotateX(${rx}deg) rotateY(${cu}deg) scaleY(${fs})`,offset:.86,easing:'ease-out'},
-            {opacity:1,transform:`translate3d(${dx}px,${rest-3}px,0) rotateZ(${rz}deg) rotateX(${rx}deg) rotateY(${cu}deg) scaleY(${fs})`,offset:.93},
-            {opacity:1,transform:`translate3d(${dx}px,${rest}px,0) rotateZ(${rz}deg) rotateX(${rx}deg) rotateY(${cu}deg) scaleY(${fs})`}],
+            {opacity:1,transform:'translate3d(0,0,0) scaleY(0)',offset:0},
+            {opacity:1,transform:`translate3d(${(R()-.5)*2}px,0,0) scaleY(1)`,offset:.3,easing:'ease-in'},
+            {opacity:1,transform:T(sway+dx*.2,rest*.3,rz*.25,rx*.2,cu*.4,1),offset:.55,easing:'ease-in'},
+            {opacity:1,transform:T(dx*.8+sway,rest*.85,rz*.8,rx*.8,cu*.9,(1+fs)/2),offset:.8,easing:'ease-in'},
+            {opacity:1,transform:T(dx,rest,rz,rx,cu,fs),offset:.9,easing:'ease-out'},
+            {opacity:1,transform:T(dx,rest-2.5,rz*1.02,rx,cu,fs),offset:.95},
+            {opacity:1,transform:T(dx,rest,rz,rx,cu,fs)}],
             {duration:1500,delay:dl,fill:'both'});
+        }
+        for(let i=0;i<30;i++){
+          const s=document.createElement('i');s.className='shr-bit'+(fold?' fold':'');
+          const bw=2+R()*3.2,bh=2+R()*4,x0=mw*(.16+R()*.62),x01=(x0-mw*.5)/(mw*.5),hp=1-Math.min(1,Math.abs(x01)),
+            dx=(R()-.5)*mw*.16,rest=floor-bh-hp*binH*.2*R()-R()*3,rz=R()*360,dl=260+R()*760,dur=640+R()*320;
+          s.style.cssText=`left:${x0}px;width:${bw}px;height:${bh}px`;out.appendChild(s);
+          s.animate([
+            {opacity:0,transform:'translate3d(0,0,0) rotateZ(0)',offset:0},
+            {opacity:1,transform:'translate3d(0,4px,0) rotateZ(20deg)',offset:.06},
+            {opacity:1,transform:`translate3d(${dx*.6}px,${rest*.7}px,0) rotateZ(${rz*.6}deg) rotateX(160deg)`,offset:.78,easing:'ease-in'},
+            {opacity:1,transform:`translate3d(${dx}px,${rest}px,0) rotateZ(${rz}deg) rotateX(220deg)`}],
+            {duration:dur,delay:dl,fill:'both',easing:'cubic-bezier(.5,0,.8,.6)'});
         }
         dip.onfinish=()=>{paper.remove();res()};
         setTimeout(()=>{led.classList.remove('on');const o=sc.animate([{opacity:1,transform:'translateY(0) scale(1)'},{opacity:0,transform:'translateY(34px) rotateX(-30deg) scale(.75)'}],{duration:380,easing:'ease-in',fill:'forwards'});ov.querySelector('.shr-floor').animate([{opacity:1},{opacity:0}],{duration:380,fill:'forwards'});o.onfinish=()=>ov.remove()},2300);
@@ -1192,21 +1431,105 @@ function onbTri(mirror){
   const m=v=>mirror?52-v:v,P=(x,y)=>m(x)+' '+m(y);
   return `M${P(12,3)}L${P(34,3)}Q${P(49,3)} ${P(38.4,13.6)}L${P(13.6,38.4)}Q${P(3,49)} ${P(3,34)}L${P(3,12)}Q${P(3,3)} ${P(12,3)}Z`}
 const ONB_ICO={
+  mail:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="M4.5 7.5l7.5 5.5 7.5-5.5"/></svg>',
   user:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c.9-3.7 3.9-5.6 7.2-5.6s6.3 1.9 7.2 5.6"/></svg>',
   lock:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>',
   eye:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 12S6.2 5.8 12 5.8 21.2 12 21.2 12 17.8 18.2 12 18.2 2.8 12 2.8 12z"/><circle cx="12" cy="12" r="2.8"/></svg>'};
+/* ---------- e-mail registration with a 4-digit code ---------- */
+const ONB={step:'email',email:'',code:'',exp:0,tries:0,sent:0,tm:0};
+const MAIL_DEF={service:'',template:'',key:''};
+const mailCfg=()=>{try{return {...MAIL_DEF,...JSON.parse(localStorage.getItem('moi-faily-mail')||'{}')}}catch(e){return {...MAIL_DEF}}};
+const mailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+const nameFromMail=m=>{const n=m.split('@')[0].replace(/[._\-+]+/g,' ').trim()||'Користувач';return n.replace(/(^|\s)(\S)/g,(a,b,c)=>b+c.toUpperCase())};
+function onbInner(){
+  if(ONB.step==='code')return `<div class="grab"></div><h2 class="c">Введіть код</h2>
+    <p class="c">Ми надіслали 4 цифри на пошту<br><b class="mailb">${esc(ONB.email)}</b><br>Перевірка почнеться, щойно ви закінчите.</p>
+    <div class="otp" id="otp">${[0,1,2,3].map(i=>`<i class="ob${i===0?' on':''}"></i>`).join('')}<input id="onbCode" class="otpin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="one-time-code" aria-label="Код підтвердження"></div>
+    <p class="onbn c">Не прийшов код? <button class="onblink b" data-a="onbresend" id="onbRe">Надіслати знову</button></p>
+    <p class="onbn c"><button class="onblink" data-a="onbback">← Інша пошта</button></p>`;
+  if(ONB.step==='cfg'){const c=mailCfg();return `<div class="grab"></div><h2>Надсилання листів</h2>
+    <p>Безкоштовний сервіс EmailJS. У шаблоні листа використайте змінні {{to_email}} і {{code}}.</p>
+    <label class="lbl" for="mcS">Service ID</label><div class="fld"><input class="field nopad" id="mcS" type="text" autocapitalize="off" spellcheck="false" value="${esc(c.service)}"></div>
+    <label class="lbl" for="mcT">Template ID</label><div class="fld"><input class="field nopad" id="mcT" type="text" autocapitalize="off" spellcheck="false" value="${esc(c.template)}"></div>
+    <label class="lbl" for="mcK">Public key</label><div class="fld"><input class="field nopad" id="mcK" type="text" autocapitalize="off" spellcheck="false" value="${esc(c.key)}"></div>
+    <button class="btn pri big onbbtn" data-a="onbgo">Зберегти</button>
+    <p class="onbn"><button class="onblink" data-a="onbback">← Назад</button></p>`}
+  return `<div class="grab"></div><h2>Мої <b>файли</b></h2>
+    <p>Введіть електронну пошту, щоб створити профіль.</p>
+    <label class="lbl" for="onbMail">Електронна пошта</label>
+    <div class="fld">${ONB_ICO.mail}<input class="field" id="onbMail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="name@example.com" value="${esc(ONB.email)}"></div>
+    <button class="btn pri big onbbtn" data-a="onbgo">Надіслати код <span aria-hidden="true">→</span></button>
+    <p class="onbn">Ми надішлемо код із 4 цифр. Файли зберігаються лише на цьому пристрої.</p>
+    <p class="onbn"><button class="onblink" data-a="onbcfg">Налаштувати надсилання листів</button></p>`}
 function onbCardHTML(){
-  const poly=onbPoly(84,34);
+  const poly=onbPoly(84,34);ONB.step='email';
   return `<div class="onbw"><div class="onbsh"></div>
     <svg class="onbk kA" viewBox="-8 -8 68 68" aria-hidden="true"><path class="halo" d="${onbTri(false)}"/><path class="core" d="${onbTri(false)}"/></svg>
     <svg class="onbk kB" viewBox="-8 -8 68 68" aria-hidden="true"><path class="halo" d="${onbTri(true)}"/><path class="core" d="${onbTri(true)}"/></svg>
-    <div class="onbc" style="clip-path:${poly}"><div class="onbg" style="clip-path:${poly}"></div><div class="onbin">
-      <h2>Мої <b>файли</b></h2>
-      <p>Створіть профіль, щоб почати.</p>
-      <label class="lbl" for="onbName">Ваше ім’я</label>
-      <div class="fld">${ONB_ICO.user}<input class="field" id="onbName" type="text" maxlength="40" autocomplete="given-name" placeholder="Наприклад, Олена"></div>
-      <button class="btn pri big onbbtn" data-a="onbgo">Підтвердити <span aria-hidden="true">→</span></button>
-      <p class="onbn">Профіль і файли зберігаються лише на цьому пристрої.</p></div></div></div>`}
+    <div class="onbc" style="clip-path:${poly}"><div class="onbg" style="clip-path:${poly}"></div><div class="onbin">${onbInner()}</div></div></div>`}
+function onbStep(step,focusSel){
+  clearInterval(ONB.tm);ONB.step=step;
+  const inn=document.querySelector('.onbin');if(!inn)return;
+  inn.innerHTML=onbInner();
+  if(inn.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)inn.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'});
+  const f=focusSel&&inn.querySelector(focusSel);if(f)f.focus();
+  if(step==='code')onbCooldown()}
+function onbCooldown(){
+  const b=document.getElementById('onbRe');if(!b)return;
+  const tick=()=>{const left=Math.ceil((ONB.sent+30000-Date.now())/1000);
+    if(left>0){b.disabled=true;b.textContent='Надіслати знову через '+left+' с'}else{b.disabled=false;b.textContent='Надіслати знову';clearInterval(ONB.tm)}};
+  clearInterval(ONB.tm);tick();ONB.tm=setInterval(tick,500)}
+function onbBanner(code,on){
+  document.querySelectorAll('.onb-mail').forEach(e=>e.remove());if(!on)return;
+  const e=document.createElement('div');e.className='onb-mail';e.setAttribute('role','status');
+  e.innerHTML=`<span class="mi2">${ONB_ICO.mail}</span><span class="mtx"><small>Код підтвердження</small><b>${code}</b><small>Режим демо: пошту ще не підключено</small></span>`;
+  document.body.appendChild(e);
+  if(e.animate)e.animate([{opacity:0,transform:'translate(-50%,-16px)'},{opacity:1,transform:'translate(-50%,0)'}],{duration:320,easing:'ease-out'})}
+async function onbSendCode(){
+  const r=crypto.getRandomValues(new Uint16Array(1))[0]%10000;
+  ONB.code=String(r).padStart(4,'0');ONB.exp=Date.now()+10*60000;ONB.tries=0;ONB.sent=Date.now();
+  const c=mailCfg();
+  if(!c.service||!c.template||!c.key){onbBanner(ONB.code,true);return}
+  onbBanner('',false);
+  try{
+    const res=await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({service_id:c.service,template_id:c.template,user_id:c.key,template_params:{to_email:ONB.email,email:ONB.email,code:ONB.code,app:'Мої файли'}})});
+    if(!res.ok)throw new Error(await res.text())
+  }catch(e){toast('Не вдалося надіслати лист. Перевірте налаштування пошти.')}}
+function onbSend(){
+  const v=(document.getElementById('onbMail')||{}).value;const m=(v||'').trim().toLowerCase();
+  if(!mailOk(m)){toast('Введіть правильну адресу пошти');const i=document.getElementById('onbMail');if(i)i.focus();return}
+  ONB.email=m;onbStep('code','#onbCode');onbSendCode()}
+function onbCfgSave(){
+  const g=id=>(document.getElementById(id)||{value:''}).value.trim();
+  try{localStorage.setItem('moi-faily-mail',JSON.stringify({service:g('mcS'),template:g('mcT'),key:g('mcK')}))}catch(e){}
+  toast('Збережено');onbStep('email','#onbMail')}
+function onbResend(){if(Date.now()<ONB.sent+30000)return;onbSendCode();onbCooldown();const i=document.getElementById('onbCode');if(i){i.value='';onbBoxes('');i.focus()}toast('Код надіслано знову')}
+function onbBoxes(v){
+  document.querySelectorAll('#otp .ob').forEach((b,i)=>{b.textContent=v[i]||'';b.classList.toggle('on',i===Math.min(v.length,3))})}
+function onbCodeInput(inp){
+  const v=inp.value.replace(/\D/g,'').slice(0,4);if(v!==inp.value)inp.value=v;
+  onbBoxes(v);
+  if(v.length<4)return;
+  inp.disabled=true;
+  setTimeout(()=>{
+    if(Date.now()>ONB.exp){onbBad('Код застарів. Надішліть новий.',true);return}
+    if(v===ONB.code){onbVerified();return}
+    ONB.tries++;onbBad(ONB.tries>=5?'Забагато спроб. Надішліть новий код.':'Невірний код. Спробуйте ще раз.',ONB.tries>=5)},180)}
+function onbBad(msg,dead){
+  const o=document.getElementById('otp'),i=document.getElementById('onbCode');if(!o||!i)return;
+  o.classList.remove('shake');void o.offsetWidth;o.classList.add('shake','bad');toast(msg);
+  if(navigator.vibrate)try{navigator.vibrate([30,40,30])}catch(e){}
+  setTimeout(()=>{o.classList.remove('bad');i.disabled=false;i.value='';onbBoxes('');if(dead){ONB.code='';ONB.sent=0;onbCooldown()}else i.focus()},620)}
+function onbVerified(){try{const t=document.getElementById('toast');if(t)t.hidden=true}catch(e){}
+  const ae=document.activeElement;if(ae&&ae.blur)ae.blur();
+  onbBanner('',false);clearInterval(ONB.tm);ONB.step='ok';
+  const inn=document.querySelector('.onbin');if(!inn)return;
+  inn.innerHTML=`<div class="grab"></div><h2 class="c" id="vh">Перевіряємо…</h2><p class="c" id="vp">Секунду.</p>
+    <div class="vwrap"><div class="vc"><svg class="vspin" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/></svg><svg class="vchk" viewBox="0 0 100 100" aria-hidden="true"><path d="M29 53L44 68L72 35"/></svg></div></div>`;
+  setTimeout(()=>{inn.classList.add('vok');const h=document.getElementById('vh'),p=document.getElementById('vp');if(h)h.textContent='Підтверджено';if(p)p.textContent='Все готово.';
+    if(navigator.vibrate)try{navigator.vibrate(18)}catch(e){}},1000);
+  setTimeout(()=>{inn.classList.remove('vok');onbFinal()},2150)}
 function ripple(ov,cx,cy,R){
   const cv=document.createElement('canvas'),dpr=Math.min(devicePixelRatio||1,2);
   cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;cv.className='onb-cv';ov.appendChild(cv);
@@ -1380,10 +1703,10 @@ const evSort=(a,b)=>(a.date+(a.time||'00:00')).localeCompare(b.date+(b.time||'00
 const evOn=k=>EV.filter(e=>e.date===k).sort(evSort);
 function evRow(e,showDate){
   const d=dparse(e.date);
-  return `<button class="ev${e.done?' done':''}" data-a="evedit" data-id="${e.id}" style="--ec:${evColor(e.cat)}">
+  return `<div class="evw" data-id="${e.id}"><button class="ev${e.done?' done':''}" data-a="evedit" data-id="${e.id}" style="--ec:${evColor(e.cat)}">
     <span class="evt">${e.time?esc(e.time):'весь<br>день'}</span><span class="evbar"></span>
     <span class="evm"><b>${esc(e.title)}</b><small>${showDate?`${d.getDate()} ${MONTHS_G[d.getMonth()]} · `:''}${esc(evCatName(e.cat))}${e.place?' · '+esc(e.place):''}</small></span>
-    <span class="evk" data-a="evtoggle" data-id="${e.id}" role="checkbox" aria-checked="${!!e.done}" aria-label="Виконано" tabindex="0">${e.done?ic('check',14):''}</span></button>`}
+    <span class="evk" data-a="evtoggle" data-id="${e.id}" role="checkbox" aria-checked="${!!e.done}" aria-label="Виконано" tabindex="0">${e.done?ic('check',14):''}</span></button><button class="evx" data-a="evdel" data-id="${e.id}" aria-label="Видалити">${ic('bin',20)}</button></div>`}
 function calHTML(){
   const first=new Date(CAL.y,CAL.m,1),lead=(first.getDay()+6)%7,days=new Date(CAL.y,CAL.m+1,0).getDate(),today=dkey(new Date());
   let cells='';
@@ -1432,6 +1755,28 @@ function calClick(a,d,el){
    case 'evdel':closeSheet();evDelete(d.id);return true;
    case 'evtoggle':{const e=EV.find(x=>x.id===d.id);if(e){e.done=!e.done;evSave();render()}return true}
   }return false}
+
+/* swipe an entry to the left to reveal the delete button */
+(function(){
+  const OPEN=92;let g=null,sup=0;
+  const setX=(w,x)=>{const ev=w.firstElementChild,xb=w.querySelector('.evx');ev.style.transform=x?`translateX(${x}px)`:'';xb.style.width=Math.abs(x)+'px';w.classList.toggle('open',x===-OPEN)};
+  const closeAll=ex=>document.querySelectorAll('.evw.open').forEach(w=>{if(w!==ex)setX(w,0)});
+  document.addEventListener('pointerdown',e=>{
+    const w=e.target.closest&&e.target.closest('.evw');closeAll(w);
+    if(!w||e.target.closest('.evx')||(e.pointerType==='mouse'&&e.button!==0))return;
+    g={w,id:e.pointerId,x:e.clientX,y:e.clientY,base:w.classList.contains('open')?-OPEN:0,on:false,cur:0}});
+  document.addEventListener('pointermove',e=>{
+    if(!g||e.pointerId!==g.id)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;
+    if(!g.on){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.3){g.on=true;g.w.classList.add('drag');try{g.w.firstElementChild.setPointerCapture(e.pointerId)}catch(_){}}else return}
+    g.cur=Math.max(-OPEN*2.4,Math.min(0,g.base+dx));setX(g.w,g.cur)});
+  const end=e=>{
+    if(!g||e.pointerId!==g.id)return;const w=g.w,x=g.cur,on=g.on;g=null;if(!on)return;
+    sup=Date.now();w.classList.remove('drag');
+    if(x<-OPEN*1.9){setX(w,-OPEN);evDelete(w.dataset.id).then(()=>{if(w.isConnected)setX(w,0)})}
+    else setX(w,x<-OPEN*.5?-OPEN:0)};
+  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+  document.addEventListener('click',e=>{if(Date.now()-sup<350&&e.target.closest&&e.target.closest('.evw')){e.stopPropagation();e.preventDefault()}},true);
+})();
 /* ---------- sync through the user's own Supabase project (optional) ---------- */
 let SC=null,SYNC_APPLY=false,SYNC_BUSY=false,SYNC_TIMER=null,SYNC_MSG='',SYNC_ERR='';
 const SK='moi-faily-sync',DK='moi-faily-dirty',TK='moi-faily-tomb';
@@ -1851,12 +2196,14 @@ function catalogHTML(fo){
 function folderHTML(){
   const fo=folderById(S.loc.id),{folders,files}=entriesFor(fo.id);
   const seg=`<div class="seg" role="group" aria-label="Вигляд">${[['list','list','Список'],['icons','grid','Іконки'],['catalog','catalog','Каталог']].map(([v,i,l])=>`<button data-a="view" data-v="${v}" class="${set.view===v?'on':''}" aria-label="${l}" aria-pressed="${set.view===v}">${ic(i,18)}</button>`).join('')}</div>`;
-  const head=`<div class="chead">${crumbsHTML()}${seg}</div>`;
-  if(!folders.length&&!files.length)return head+`<div class="empty"><strong>Тут ще порожньо</strong>Додайте файли, перетягніть їх сюди або створіть підпапку.<br>
-    <button class="btn pri" data-a="addfiles">${ic('plus',18)} Додати файли</button><button class="btn" data-a="newfolder">${icf(18)} Нова папка</button></div>`;
+  const sum=files.reduce((t,f)=>t+f.size,0),
+    sub=[folders.length?`${folders.length} ${pl(folders.length,['папка','папки','папок'])}`:'',files.length?nFiles(files.length):'',files.length?fmt(sum):''].filter(Boolean).join(' · ')||'Порожньо';
+  const pane=(inner,extra,segEl)=>`<section class="pane"><header class="ph"><div class="phl">${crumbsHTML()}<h2 title="${esc(sub)}">${esc(fo.name)}</h2></div><div class="phr">${extra||''}${segEl||seg}</div></header><div class="pbody">${inner}</div></section>`;
+  if(!folders.length&&!files.length)return pane(`<div class="empty"><strong>Тут ще порожньо</strong>Додайте файли, перетягніть їх сюди або створіть підпапку.<br>
+    <button class="btn pri" data-a="addfiles">${ic('plus',18)} Додати файли</button><button class="btn" data-a="newfolder">${icf(18)} Нова папка</button></div>`);
   const all=asEntries(folders,files);
-  if(set.view==='catalog')return `<div class="chead">${crumbsHTML()}${sortChip()}${seg.replace('class="seg"','class="seg nm"')}</div>`+catalogHTML(fo);
-  return head+(set.view==='list'?listHTML(all,{head:true}):`<div class="igrid">${all.map(iconItem).join('')}</div>`)}
+  if(set.view==='catalog')return pane(catalogHTML(fo),sortChip(),seg.replace('class="seg"','class="seg nm"')).replace('class="pane"','class="pane cat"');
+  return pane(set.view==='list'?listHTML(all,{head:true}):`<div class="igrid">${all.map(iconItem).join('')}</div>`)}
 function searchResHTML(){
   const q=S.q.trim().toLowerCase();
   if(!q)return `<div class="hint">Почніть вводити назву файлу або папки</div>`;
@@ -1874,7 +2221,7 @@ function settingsHTML(){
   const row=(a,i,l,s,cls='')=>`<button class="mi ${cls}" data-a="${a}">${ic(i)}<span class="mt">${l}${s?`<small>${s}</small>`:''}</span></button>`;
   return `<div class="pcard"><span class="avatar">${esc((p.name||'?').trim().charAt(0).toUpperCase())}</span><div class="pt"><div class="pn">${esc(p.name||'Без імені')}</div><div class="rm">Профіль на цьому пристрої</div></div></div>
     <div class="stats"><div class="stat"><b>${cats().length}</b><span>категорій</span></div><div class="stat"><b>${S.files.length}</b><span>файлів</span></div><div class="stat"><b>${fmt(tot)}</b><span>разом</span></div></div>
-    <div class="sech">Вигляд</div><div class="lcard">${row('appear','sliders','Вигляд і фон','Тема, матеріал, акцент, шпалери')}${row('xmas','tree','Новорічна тема',set.xmas?'Увімкнено':'Вимкнено')}${row('appearnav','grid','Стиль меню','Внизу і зліва: Glass Lens, Hop, Liquid Notch, Name Pill')}</div>
+    <div class="sech">Вигляд</div><div class="lcard">${row('appear','sliders','Вигляд і фон','Тема, матеріал, акцент, шпалери')}<button class="mi" data-a="xmas" role="switch" aria-checked="${!!set.xmas}">${ic('tree')}<span class="mt">Новорічна тема<small>${set.xmas?'Увімкнено':'Вимкнено'}</small></span><span class="tgl${set.xmas?' on':''}" aria-hidden="true"><i class="knob"></i></span></button>${row('appearnav','grid','Стиль меню','Внизу і зліва: Glass Lens, Hop, Liquid Notch, Name Pill, Orb Jump, Rail Ball')}</div>
     <div class="sech">Мова</div><div class="lcard">${row('langopen','grid','Мова',esc(langName(LANG)))}</div>
     <div class="sech">Синхронізація</div><div class="lcard">${row('syncopen','share','Синхронізація між пристроями',esc(syncStatus()))}</div>
     <div class="sech">Профіль</div><div class="lcard">${row('pname','edit','Змінити ім’я')}${S.files.some(f=>f.example)?row('rmex','trash','Видалити приклади файлів'):''}${row('logout','move','Вийти з профілю','Файли залишаться на пристрої','danger')}</div>`}
@@ -1885,25 +2232,91 @@ function renderSide(){
   const sig=cs.map(c=>c.id+'|'+c.name).join(',')+'#'+open+'#'+set.nav;
   el.classList.toggle('open',open);el.dataset.s=set.nav;
   if(sig!==sideSig){sideSig=sig;
-    el.innerHTML=`<div class="vbar" id="vbar"><span class="tbg"></span><span class="lens"></span>
+    el.innerHTML=`<div class="vbar" id="vbar"><span class="tbg"></span><svg class="tbs" aria-hidden="true"><path/></svg><span class="lens"></span><span class="rail"></span><span class="rring"></span>
       <button class="stog" data-a="menutoggle" aria-label="${open?'Згорнути меню':'Розгорнути меню'}" aria-expanded="${open}">${ic('chev',16)}</button>`+
       cs.map(fo=>`<button class="vtab" data-a="sidei" data-t="folder" data-id="${fo.id}" title="${esc(fo.name)}"><span class="fico">${folderIcon(null,'xs')}</span><span class="lab">${esc(fo.name)}</span><span class="cnt">0</span></button>`).join('')+
-      `<button class="vtab add" data-a="newcat" aria-label="Нова категорія"><span class="fico">${ic('plus',20)}</span><span class="lab">Нова категорія</span></button></div>`}
+      `<button class="vtab add" data-a="newcat" aria-label="Нова категорія"><span class="fico">${ic('plus',20)}</span><span class="lab">Нова категорія</span></button><span class="orb"><span class="oi"></span></span><span class="ball"><span class="bp"></span></span></div>`}
   el.querySelectorAll('.vtab[data-id]').forEach(b=>{const on=!!(cur&&b.dataset.id===cur.id);b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');b.querySelector('.cnt').textContent=deepFiles(b.dataset.id).length});
   requestAnimationFrame(syncSide)}
 function syncSide(){
   const vb=$('#vbar');if(!vb)return;const a=vb.querySelector('.vtab.on'),l=vb.querySelector('.lens');vb.classList.toggle('noact',!a);
   if(!a){l.style.height='0px';return}
   vb.style.setProperty('--vy',(a.offsetTop+a.offsetHeight/2)+'px');
-  l.style.top=a.offsetTop+'px';l.style.height=a.offsetHeight+'px'}
+  l.style.top=a.offsetTop+'px';l.style.height=a.offsetHeight+'px';
+  const st=vb.parentNode.dataset.s;
+  if(st==='orb')vorbSet(vb,a,false);else vorbOff(vb);
+  if(st==='rail')vrailSet(vb,a,false);else vrailOff(vb)}
+
+/* ---------- side menu: Orb Jump and Rail Ball run vertically ---------- */
+function vorbShape(vb,y,dd){
+  const W=vb.offsetWidth,H=vb.offsetHeight;if(!W||!H)return;
+  const s=vb._s||1,hw=ORB.HW*s,R=30,n=Math.max(40,Math.round(H/3));let L='',Rt='';
+  for(let i=0;i<=n;i++){const py=H*i/n;
+    const c=py<R?R-Math.sqrt(R*R-(R-py)*(R-py)):py>H-R?R-Math.sqrt(R*R-(py-H+R)*(py-H+R)):0;
+    let u=1-Math.abs(py-y)/hw;u=u<0?0:u>1?1:u;u=Math.min(1,u*1.45);const d=dd*u*u*(3-2*u);
+    L+=(i?'L':'M')+c.toFixed(1)+' '+py.toFixed(1);
+    Rt=`L${(W-Math.max(d,c)).toFixed(1)} ${py.toFixed(1)}`+Rt}
+  const full=L+Rt+'Z';
+  const bg=vb.querySelector('.tbg'),m=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='${H}'><path d='${full}'/></svg>`)}")`;
+  bg.style.webkitMaskImage=m;bg.style.maskImage=m;bg.style.webkitMaskRepeat=bg.style.maskRepeat='no-repeat';bg.style.webkitMaskSize=bg.style.maskSize='100% 100%';
+  const pa=vb.querySelector('.tbs path');if(pa)pa.setAttribute('d',full)}
+function vorbDraw(vb,o){
+  const s=vb._s||1,orb=vb.querySelector('.orb');if(!orb)return;
+  orb.style.transform=`translate(${(vb.offsetWidth-ORB.Y*s+o.lift).toFixed(1)}px,${o.y.toFixed(1)}px) scale(${(1-o.sq).toFixed(3)},${(1+o.sq).toFixed(3)})`;
+  vorbShape(vb,o.y,ORB.D*s*(1-.6*Math.min(1,o.lift/(24*s))))}
+function vorbIcon(vb,a,pop){
+  const oi=vb.querySelector('.oi'),o=vb._vo,key=a.classList.contains('add')?'add':'folder';if(!oi||o.icon===key)return;o.icon=key;
+  oi.innerHTML=key==='add'?ic('plus',24):icf(24);
+  if(pop){oi.classList.remove('pop');void oi.offsetWidth;oi.classList.add('pop')}}
+function vorbOff(vb){const o=vb._vo;if(o){cancelAnimationFrame(o.raf);o.raf=0;o.y=null;o.icon=null}
+  const bg=vb.querySelector('.tbg');if(bg){bg.style.maskImage='';bg.style.webkitMaskImage=''}}
+function vorbSet(vb,a,instant){
+  const o=vb._vo||(vb._vo={y:null,lift:0,sq:0,raf:0,icon:null});
+  vb._s=parseFloat(getComputedStyle(vb).getPropertyValue('--s'))||1;
+  if(!vb._ro&&window.ResizeObserver){vb._ro=new ResizeObserver(()=>{const b=vb.querySelector('.vtab.on');if(vb.parentNode&&vb.parentNode.dataset.s==='orb'&&b)vorbSet(vb,b,true)});vb._ro.observe(vb)}
+  if(!vb.offsetWidth)return;
+  const ty=a.offsetTop+a.offsetHeight/2;
+  if(instant||o.y==null||ORB_RM.matches){cancelAnimationFrame(o.raf);o.raf=0;o.y=o.ty=ty;o.lift=0;o.sq=0;o.icon=null;vorbIcon(vb,a,false);vorbDraw(vb,o);return}
+  if(Math.abs(o.ty-ty)<.5&&o.key===a.dataset.id){if(!o.raf)vorbDraw(vb,o);return}
+  o.y0=o.y;o.ty=ty;o.key=a.dataset.id;o.l0=o.lift;o.t0=performance.now();o.swapped=false;o.a=a;
+  const dy=Math.abs(ty-o.y0);o.A=dy<1?0:(12+Math.min(22,dy*.1))*vb._s;o.dur=dy<1?1:340+Math.min(200,dy*.8);
+  if(!o.raf)o.raf=requestAnimationFrame(function step(t){
+    const k=(t-o.t0)/o.dur,p=Math.max(0,Math.min(1,k)),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+    o.y=o.y0+(o.ty-o.y0)*e;o.lift=o.l0*(1-p)+Math.sin(Math.PI*p)*o.A;
+    if(!o.swapped&&p>=.5){o.swapped=true;vorbIcon(vb,o.a,true)}
+    let sq=-.08*Math.sin(Math.PI*p)*(o.A?1:0);
+    if(k>1){const tl=(t-o.t0-o.dur)/1000;sq=Math.exp(-tl*10)*Math.sin(tl*30)*.15*(o.A?1:0)}
+    o.sq=sq;vorbDraw(vb,o);
+    if(k<1||(t-o.t0-o.dur)<420)o.raf=requestAnimationFrame(step);
+    else{o.raf=0;o.y=o.ty;o.lift=0;o.sq=0;vorbDraw(vb,o)}})}
+function vrailDraw(vb,o){
+  const s=vb._s||1,b=vb.querySelector('.ball');if(!b)return;
+  b.style.transform=`translate(${(vb.offsetWidth-19*s).toFixed(1)}px,${o.y.toFixed(1)}px)`;
+  b.firstChild.style.transform=`rotate(${(o.y/(15*s)).toFixed(3)}rad)`;
+  const r=vb.querySelector('.rring');r.style.top=o.y.toFixed(1)+'px';r.style.left=(vb.offsetWidth-19*s).toFixed(1)+'px'}
+function vrailOff(vb){const o=vb._vr;if(o){cancelAnimationFrame(o.raf);o.raf=0;o.y=null}}
+function vrailSet(vb,a,instant){
+  const o=vb._vr||(vb._vr={y:null,raf:0,ty:null});
+  vb._s=parseFloat(getComputedStyle(vb).getPropertyValue('--s'))||1;
+  if(!vb._ro2&&window.ResizeObserver){vb._ro2=new ResizeObserver(()=>{const b=vb.querySelector('.vtab.on');if(vb.parentNode&&vb.parentNode.dataset.s==='rail'&&b)vrailSet(vb,b,true)});vb._ro2.observe(vb)}
+  if(!vb.offsetWidth)return;
+  const ty=a.offsetTop+a.offsetHeight/2;
+  if(instant||o.y==null||ORB_RM.matches){cancelAnimationFrame(o.raf);o.raf=0;o.y=o.ty=ty;vrailDraw(vb,o);return}
+  if(Math.abs(o.ty-ty)<.5){if(!o.raf)vrailDraw(vb,o);return}
+  o.y0=o.y;o.ty=ty;o.t0=performance.now();o.dur=260+Math.min(380,Math.abs(ty-o.y0)*1.1);
+  if(!o.raf)o.raf=requestAnimationFrame(function st(t){
+    const p=Math.max(0,Math.min(1,(t-o.t0)/o.dur)),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+    o.y=o.y0+(o.ty-o.y0)*e;vrailDraw(vb,o);
+    if(p<1)o.raf=requestAnimationFrame(st);
+    else{o.raf=0;const r=vb.querySelector('.rring');r.classList.remove('go');void r.offsetWidth;r.classList.add('go')}})}
 const menuOpen=()=>set.menu==='open'?true:set.menu==='closed'?false:desk();
 
 /* ---------- bottom menu ---------- */
 const TABS=[['home','home','Головна'],['search','search','Пошук'],['recent','clock','Недавні'],['calendar','cal','Календар'],['trash','bin','Корзина'],['settings','sliders','Налаштування']];
-const NAVS=[['lens','Glass Lens'],['hop','Hop'],['notch','Liquid Notch'],['pill','Name Pill']];
+const NAVS=[['lens','Glass Lens'],['hop','Hop'],['notch','Liquid Notch'],['pill','Name Pill'],['orb','Orb Jump'],['rail','Rail Ball']];
 function navHTML(active,mini){
   const tag=mini?'span':'button';
-  return `<span class="tbg"></span><span class="lens"></span>`+TABS.map(([k,i,l])=>`<${tag} class="tab${k===active?' on':''}"${mini?'':` data-a="tab" data-v="${k}" aria-label="${l}"`}><span class="ti">${ic(i,mini?16:24)}</span><span class="tl">${l}</span></${tag}>`).join('')}
+  return `<span class="tbg"></span><svg class="tbs" aria-hidden="true"><path/></svg><span class="lens"></span>`+TABS.map(([k,i,l])=>`<${tag} class="tab${k===active?' on':''}"${mini?'':` data-a="tab" data-v="${k}" aria-label="${l}"`}><span class="ti">${ic(i,mini?16:24)}</span><span class="tl">${l}</span></${tag}>`).join('')+`<span class="orb"><span class="oi"></span></span><span class="rail"></span><span class="rring"></span><span class="ball"><span class="bp"></span></span>`}
 function syncNav(el,active,style){
   el=el||$('#nav');active=active||S.tab;
   [...el.querySelectorAll('.tab')].forEach((b,i)=>{const on=TABS[i][0]===active;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
@@ -1911,7 +2324,87 @@ function syncNav(el,active,style){
   requestAnimationFrame(()=>{
     const a=el.querySelector('.tab.on');if(!a)return;
     el.style.setProperty('--nx',(a.offsetLeft+a.offsetWidth/2)+'px');
-    const l=el.querySelector('.lens');l.style.left=a.offsetLeft+'px';l.style.width=a.offsetWidth+'px'})}
+    const l=el.querySelector('.lens');l.style.left=a.offsetLeft+'px';l.style.width=a.offsetWidth+'px';
+    const st=el.dataset.s;
+    if(st==='orb')orbSet(el,a,false);else orbOff(el);
+    if(st==='rail')railSet(el,a,false);else railOff(el)})}
+
+/* ---------- Rail Ball: a chrome ball rolls along a groove to the chosen tab ---------- */
+function railDraw(el,o){
+  const s=el._s||1,b=el.querySelector('.ball');if(!b)return;
+  b.style.transform=`translate(${o.x.toFixed(1)}px,${(77*s).toFixed(1)}px)`;
+  b.firstChild.style.transform=`rotate(${(o.x/(15*s)).toFixed(3)}rad)`;
+  el.querySelector('.rring').style.left=o.x.toFixed(1)+'px'}
+function railOff(el){const o=el._r;if(o){cancelAnimationFrame(o.raf);o.raf=0;o.x=null}}
+function railSet(el,a,instant){
+  const o=el._r||(el._r={x:null,raf:0,tx:null});
+  el._s=parseFloat(getComputedStyle(el).getPropertyValue('--s'))||1;
+  if(!el._ro2&&window.ResizeObserver){el._ro2=new ResizeObserver(()=>{const b=el.querySelector('.tab.on');if(el.dataset.s==='rail'&&b)railSet(el,b,true)});el._ro2.observe(el)}
+  if(!el.offsetWidth)return;
+  const tx=a.offsetLeft+a.offsetWidth/2;
+  if(instant||o.x==null||ORB_RM.matches){cancelAnimationFrame(o.raf);o.raf=0;o.x=o.tx=tx;railDraw(el,o);return}
+  if(Math.abs(o.tx-tx)<.5){if(!o.raf)railDraw(el,o);return}
+  o.x0=o.x;o.tx=tx;o.t0=performance.now();o.dur=260+Math.min(380,Math.abs(tx-o.x0)*1.1);
+  if(!o.raf)o.raf=requestAnimationFrame(function st(t){
+    const p=Math.max(0,Math.min(1,(t-o.t0)/o.dur)),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+    o.x=o.x0+(o.tx-o.x0)*e;railDraw(el,o);
+    if(p<1)o.raf=requestAnimationFrame(st);
+    else{o.raf=0;const r=el.querySelector('.rring');r.classList.remove('go');void r.offsetWidth;r.classList.add('go')}})}
+
+/* ---------- Orb Jump: coloured ball hops between tabs, bar has a smooth notch under it ---------- */
+const ORB={D:27,HW:50,R:26,Y:-3};
+const ORB_RM=matchMedia('(prefers-reduced-motion:reduce)');
+function orbShape(el,x,dd){
+  const W=el.offsetWidth,H=el.offsetHeight;if(!W)return;
+  const s=el._s||1,hw=ORB.HW*s,R=ORB.R*s,n=Math.max(40,Math.round(W/3));let line='';
+  for(let i=0;i<=n;i++){const px=W*i/n;
+    let u=1-Math.abs(px-x)/hw;u=u<0?0:u>1?1:u;u=Math.min(1,u*1.45);const y=dd*u*u*(3-2*u);
+    const c=px<R?R-Math.sqrt(R*R-(R-px)*(R-px)):px>W-R?R-Math.sqrt(R*R-(px-W+R)*(px-W+R)):0;
+    line+=(i?'L':'M')+px.toFixed(1)+' '+Math.max(y,c).toFixed(1)}
+  const bg=el.querySelector('.tbg'),full=`${line}L${W} ${H-R}Q${W} ${H} ${W-R} ${H}L${R} ${H}Q0 ${H} 0 ${H-R}Z`,m=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='${H}'><path d='${full}'/></svg>`)}")`;
+  bg.style.webkitMaskImage=m;bg.style.maskImage=m;bg.style.webkitMaskRepeat=bg.style.maskRepeat='no-repeat';bg.style.webkitMaskSize=bg.style.maskSize='100% 100%';
+  const pa=el.querySelector('.tbs path');if(pa)pa.setAttribute('d',full)}
+function orbDraw(el,o){
+  const s=el._s||1,orb=el.querySelector('.orb');if(!orb)return;
+  orb.style.transform=`translate(${o.x.toFixed(1)}px,${(ORB.Y*s-o.lift).toFixed(1)}px) scale(${(1+o.sq).toFixed(3)},${(1-o.sq).toFixed(3)})`;
+  orbShape(el,o.x,ORB.D*s*(1-.6*Math.min(1,o.lift/(24*s))))}
+function orbIcon(el,key,pop){
+  const oi=el.querySelector('.oi');if(!oi)return;const o=el._o;if(o.icon===key)return;o.icon=key;
+  oi.innerHTML=ic(key,Math.round(24*(el._s||1)));
+  if(pop){oi.classList.remove('pop');void oi.offsetWidth;oi.classList.add('pop')}}
+function orbOff(el){const o=el._o;if(o){cancelAnimationFrame(o.raf);o.raf=0;o.x=null;o.icon=null}
+  const bg=el.querySelector('.tbg');if(bg){bg.style.maskImage='';bg.style.webkitMaskImage=''}}
+function orbSet(el,a,instant){
+  const o=el._o||(el._o={x:null,lift:0,sq:0,raf:0,icon:null});
+  el._s=parseFloat(getComputedStyle(el).getPropertyValue('--s'))||1;
+  if(!el._ro&&window.ResizeObserver){el._ro=new ResizeObserver(()=>{const b=el.querySelector('.tab.on');if(el.dataset.s==='orb'&&b)orbSet(el,b,true)});el._ro.observe(el)}
+  if(!el.offsetWidth)return;
+  const tabs=[...el.querySelectorAll('.tab')],key=TABS[tabs.indexOf(a)][1],tx=a.offsetLeft+a.offsetWidth/2;
+  if(instant||o.x==null||ORB_RM.matches){cancelAnimationFrame(o.raf);o.raf=0;o.x=o.tx=tx;o.lift=0;o.sq=0;o.icon=null;orbIcon(el,key,false);orbDraw(el,o);return}
+  if(Math.abs(o.tx-tx)<.5&&o.key===key){if(!o.raf)orbDraw(el,o);return}
+  o.x0=o.x;o.tx=tx;o.key=key;o.l0=o.lift;o.t0=performance.now();o.swapped=false;
+  const dx=Math.abs(tx-o.x0);o.A=dx<1?0:(12+Math.min(22,dx*.1))*el._s;o.dur=dx<1?1:340+Math.min(200,dx*.8);
+  if(!o.raf)o.raf=requestAnimationFrame(function step(t){
+    const k=(t-o.t0)/o.dur,p=Math.max(0,Math.min(1,k)),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+    o.x=o.x0+(o.tx-o.x0)*e;
+    o.lift=o.l0*(1-p)+Math.sin(Math.PI*p)*o.A;
+    if(!o.swapped&&p>=.5){o.swapped=true;orbIcon(el,o.key,true)}
+    let sq=-.08*Math.sin(Math.PI*p)*(o.A?1:0);
+    if(k>1){const tl=(t-o.t0-o.dur)/1000;sq=Math.exp(-tl*10)*Math.sin(tl*30)*.15*(o.A?1:0)}
+    o.sq=sq;orbDraw(el,o);
+    if(k<1||(t-o.t0-o.dur)<420)o.raf=requestAnimationFrame(step);
+    else{o.raf=0;o.x=o.tx;o.lift=0;o.sq=0;orbDraw(el,o)}})}
+
+/* pixel dust that flies out of the switch knob */
+function tglBurst(t){
+  const k=t.querySelector('.knob');if(!k||ORB_RM.matches)return;
+  for(let i=0;i<18;i++){const p=document.createElement('i');p.className='pxl';k.appendChild(p);
+    const a=Math.random()*6.283,r=10+Math.random()*28,dx=Math.cos(a)*r,dy=Math.sin(a)*r,z=2+Math.round(Math.random()*2);
+    p.style.width=p.style.height=z+'px';
+    p.animate([{transform:'translate(-50%,-50%) scale(.2)',opacity:0},
+      {transform:`translate(calc(-50% + ${dx*.35}px),calc(-50% + ${dy*.35}px)) scale(1)`,opacity:1,offset:.25},
+      {transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(.6)`,opacity:0}],
+      {duration:600+Math.random()*350,delay:120+Math.random()*140,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'}).onfinish=()=>p.remove()}}
 
 /* ---------- render ---------- */
 function renderChrome(){
@@ -2198,22 +2691,21 @@ function applyWin(){
 function showOnb(){
   const o=$('#onb');
   o.innerHTML=onbCardHTML();
-  o.onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')finishOnb()};
+  o.onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')finishOnb()};o.oninput=e=>{if(e.target.id==='onbCode')onbCodeInput(e.target)};
   o.hidden=false;document.body.classList.add('onboarding');syncAppear()}
 let onbBusy=false;
 function finishOnb(){
+  if(ONB.step==='email')onbSend();else if(ONB.step==='cfg')onbCfgSave()}
+function onbFinal(){
   if(onbBusy)return;
-  const n=$('#onbName').value.trim();
-  if(!n){toast('Введіть ім’я, щоб продовжити');$('#onbName').focus();return}
+  const n=nameFromMail(ONB.email);
   onbBusy=true;$('#toast').hidden=true;
   const fin=()=>{
-    set.profile={name:n,created:Date.now()};saveSet();
+    set.profile={name:n,email:ONB.email,created:Date.now()};saveSet();
     $('#onb').hidden=true;$('#onb').innerHTML='';document.body.classList.remove('onboarding');onbBusy=false;
     S.tab='home';S.loc={t:'home'};render();syncNav();toast('Вітаємо, '+n+'!')};
-  // close the keyboard and let the layout settle, so the corners meet in the true centre of the card
-  const ae=document.activeElement;if(ae&&ae.blur)ae.blur();
   window.scrollTo(0,0);const ob=$('#onb');if(ob)ob.scrollTop=0;
-  setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>onbAnim(fin))),ae&&ae.tagName==='INPUT'?380:0)}
+  setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>onbAnim(fin))),60)}
 
 /* ---------- events ---------- */
 /* light runs along the outline of the active-menu shape of the current style */
@@ -2221,6 +2713,7 @@ let LIT=null;
 function litTarget(t,side,style){
   if(side){return style==='pill'?t:t.querySelector('.fico')}
   if(style==='lens')return $('#'+(t.closest('#dnav')?'dnav':'nav')+' .lens');
+  if(style==='orb')return t.closest('.tabbar').querySelector('.orb');
   if(style==='pill')return t;
   return t.querySelector('.ti')}
 function lit(el){if(!el)return;el.classList.remove('lit');void el.offsetWidth;el.classList.add('lit');
@@ -2279,11 +2772,16 @@ document.addEventListener('click',async e=>{
    case 'do':{const f=fileById(d.f);if(d.close)closeSheet();if(f)await ACT[d.do](f);break}
    case 'bulk':bulk(d.b);break;
    case 'tbmore':moreMenu();break;
-   case 'xmas':set.xmas=!set.xmas;applySet();render();toast(set.xmas?'Новорічна тема увімкнена':'Новорічну тему вимкнено');break;
+   case 'xmas':{const t=document.querySelector('[data-a=xmas] .tgl');if(t&&t._busy)break;const nx=!set.xmas;
+     if(t){t._busy=true;t.classList.toggle('on',nx);tglBurst(t)}
+     setTimeout(()=>{set.xmas=nx;applySet();render();toast(nx?'Новорічна тема увімкнена':'Новорічну тему вимкнено')},t?520:0);break}
    case 'appear':closeSheet();openAppear();break;
    case 'appearnav':closeSheet();openAppear(true);break;
    case 'set':set[d.k]=d.v;applySet();syncAppear();break;
    case 'onbgo':finishOnb();break;
+   case 'onbresend':onbResend();break;
+   case 'onbback':onbBanner('',false);onbStep('email','#onbMail');break;
+   case 'onbcfg':onbStep('cfg','#mcS');break;
    case 'onbeye':{const i=$('#onbPass');i.type=i.type==='password'?'text':'password';break}
    case 'pname':{const r=await form('Ваше ім’я',set.profile?set.profile.name:'','Зберегти');if(r&&r.name){set.profile={...(set.profile||{}),name:r.name};saveSet();render()}break}
    case 'logout':{if(!await ask('Вийти з профілю?','Файли й папки залишаться на цьому пристрої. Щоб продовжити, потрібно буде зареєструватися знову.','Вийти',true))break;set.profile=null;saveSet();showOnb();break}
@@ -2313,7 +2811,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){closeQm();if(sheetOpen)closeSheet();else clearSel();return}
   if(e.key==='Enter'){
     if(e.target.id==='ftxt'){e.preventDefault();const b=document.querySelector('#sheet [data-a=submit]');if(b)b.click()}
-    else if(e.target.id==='onbName'){e.preventDefault();finishOnb()}
+    else if(e.target.id==='onbMail'||e.target.id==='mcS'||e.target.id==='mcT'||e.target.id==='mcK'){e.preventDefault();finishOnb()}
     else{const el=e.target.closest&&e.target.closest('[data-a=item]');
       if(el){if(el.dataset.t==='folder')navigate({t:'folder',id:el.dataset.id});else{const f=fileById(el.dataset.id);if(f)preview(f)}}}return}
   if(typing||sheetOpen||document.body.classList.contains('onboarding'))return;
