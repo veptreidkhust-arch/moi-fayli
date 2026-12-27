@@ -1001,6 +1001,7 @@ textarea.field{height:auto;padding:10px 14px}
 html{background:var(--bg)}
 #wall,#sheet,.scrim,#desk{bottom:calc(-1 * var(--gap))}
 .tabbar,.win,.side,.dock,#toast,.menubar~.side{margin-bottom:calc(-1 * var(--gap))}
+
 /* ---------- sheets, menus, controls ---------- */
 .tile{width:44px;height:44px;border-radius:26%;flex:none;display:grid;place-items:center;font:700 11px var(--font);letter-spacing:.03em;color:#fff;
   background:linear-gradient(180deg,color-mix(in srgb,var(--c) 72%,#fff),var(--c));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.12),0 1px 3px rgba(0,0,0,.2);overflow:hidden}
@@ -2574,6 +2575,7 @@ function appearHTML(){
   <div class="nav2">${NAVS.map(([k,l])=>`<button class="nc" data-a="set" data-k="nav" data-v="${k}"><span class="tabbar mini" data-s="${k}">${navHTML('search',true)}</span>${l}</button>`).join('')}</div>
   <div class="lbl">Тема</div>
   <div class="seg" role="group" aria-label="Тема">${[['auto','Авто'],['light','Світла'],['dark','Темна']].map(([v,l])=>`<button data-a="set" data-k="theme" data-v="${v}">${l}</button>`).join('')}</div>
+  <div class="lbl" id="dbgScr" style="opacity:.6;font-size:11px;text-transform:none"></div>
   <div class="lbl">Матеріал вікон</div>
   <div class="two"><button class="mc" data-a="set" data-k="mat" data-v="glass"><span class="mpv glass"><i></i></span>Liquid Glass</button>
   <button class="mc" data-a="set" data-k="mat" data-v="matte"><span class="mpv matte"><i></i></span>Матове скло</button></div>
@@ -2583,6 +2585,7 @@ function appearHTML(){
   <div class="wgrid">${WALLS.map(([k,l])=>`<button class="wt" data-a="set" data-k="wall" data-v="${k}"><span class="wpv">${wallHTML(k)}</span>${l}</button>`).join('')}</div>
   <div class="btns" style="margin-top:10px"><button class="btn pri" data-a="res">Готово</button></div></div>`}
 function syncAppear(){
+  (function(){const e=document.getElementById('dbgScr');if(!e)return;const cs=getComputedStyle(document.documentElement);e.textContent='Екран: inner '+innerWidth+'×'+innerHeight+', screen '+screen.width+'×'+screen.height+', vv '+Math.round((visualViewport&&visualViewport.height)||0)+', clientH '+document.documentElement.clientHeight+', gap '+cs.getPropertyValue('--gap').trim()+', standalone '+(navigator.standalone?'так':'ні')})();
   $$('[data-a=set][data-k]').forEach(b=>{const on=set[b.dataset.k]===b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   $$('.nc .tabbar').forEach(m=>syncNav(m,'search',m.dataset.s))}
 function openAppear(scrollNav){
