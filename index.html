@@ -18,7 +18,7 @@
 :root{
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,system-ui,"Segoe UI",Roboto,sans-serif;
   --bg:#e6ecf5;
-  --gl:255 255 255; --ga:.50; --gas:.74; --blur:30px; --sat:180%; --spec:1;
+  --gl:255 255 255; --ga:.22; --gas:.40; --blur:24px; --sat:180%; --spec:1;
   --hi-a:.9; --edge-a:.6;
   --glass:rgb(var(--gl) / var(--ga)); --glass-strong:rgb(var(--gl) / var(--gas));
   --hi:rgb(255 255 255 / calc(var(--hi-a) * var(--spec))); --edge:rgb(255 255 255 / calc(var(--edge-a) * var(--spec)));
@@ -995,6 +995,16 @@ textarea.field{height:auto;padding:10px 14px}
 }
 #sheet .panel .syncbox .field,#sheet .panel .syncbox .field+.field{margin:0}
 .syncbox .btns{margin-top:2px}
+
+/* Liquid Glass = truly transparent glass (matte keeps the frosted grain) */
+:root:not([data-mat=matte]) :is(.pane,.onbc .onbg,.onb-mail,.calcard,#sheet .panel){background-image:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 40%);background-blend-mode:normal;-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7)}
+:root:not([data-mat=matte]) .pane .pbody{background-image:none;background:rgba(255,255,255,.05)}
+:root:not([data-mat=matte]) .pane{background-color:rgb(var(--gl) / .16)}
+:root:not([data-mat=matte]) .pane .pbody{background-color:rgb(var(--gl) / .12)}
+
+/* if iOS leaves an unpainted strip, make it blend with the app instead of plain black/white */
+html{background:color-mix(in srgb,var(--accent) 16%,var(--bg))}
+#toast{text-align:center;line-height:1.35}
 /* ---------- sheets, menus, controls ---------- */
 .tile{width:44px;height:44px;border-radius:26%;flex:none;display:grid;place-items:center;font:700 11px var(--font);letter-spacing:.03em;color:#fff;
   background:linear-gradient(180deg,color-mix(in srgb,var(--c) 72%,#fff),var(--c));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.12),0 1px 3px rgba(0,0,0,.2);overflow:hidden}
@@ -2916,6 +2926,14 @@ async function seed(){
   if(!S.folders.length)await seed();
   if(!set.profile)showOnb();
   render();syncInit();trAll()})();
+
+/* iOS bug (WebKit 313800): the home-screen app can start ~59pt shorter than the screen. Rotating the phone fixes it until next launch. */
+(function(){
+  function short(){return (navigator.standalone||matchMedia('(display-mode: standalone)').matches)&&innerHeight>innerWidth&&screen.height-innerHeight>20}
+  function hint(){try{if(short()){const t=$('#toast');t.innerHTML='Екран не на всю висоту (помилка iOS).<br>Поверніть телефон набік і назад.';t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,9000)}}catch(e){}}
+  setTimeout(hint,2500);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(hint,1200)});
+})();
 
 // installable app: offline cache and persistent storage
 try{
