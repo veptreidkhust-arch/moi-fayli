@@ -995,13 +995,6 @@ textarea.field{height:auto;padding:10px 14px}
 }
 #sheet .panel .syncbox .field,#sheet .panel .syncbox .field+.field{margin:0}
 .syncbox .btns{margin-top:2px}
-
-/* full-height fix for iOS standalone: --gap is measured in JS (screen height minus layout viewport) */
-:root{--gap:0px}
-html{background:var(--bg)}
-#wall,#sheet,.scrim,#desk{bottom:calc(-1 * var(--gap))}
-.tabbar,.win,.side,.dock,#toast,.menubar~.side{margin-bottom:calc(-1 * var(--gap))}
-
 /* ---------- sheets, menus, controls ---------- */
 .tile{width:44px;height:44px;border-radius:26%;flex:none;display:grid;place-items:center;font:700 11px var(--font);letter-spacing:.03em;color:#fff;
   background:linear-gradient(180deg,color-mix(in srgb,var(--c) 72%,#fff),var(--c));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.12),0 1px 3px rgba(0,0,0,.2);overflow:hidden}
@@ -2923,26 +2916,6 @@ async function seed(){
   if(!S.folders.length)await seed();
   if(!set.profile)showOnb();
   render();syncInit();trAll()})();
-
-/* measure the real gap below the layout viewport (iOS PWA) */
-(function(){
-  const root=document.documentElement;
-  function fit(){
-    try{
-      const st=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;
-      if(!st){root.style.setProperty('--gap','0px');return}
-      const pr=document.createElement('div');
-      pr.style.cssText='position:fixed;left:0;top:0;width:1px;bottom:0;visibility:hidden;pointer-events:none';
-      document.body.appendChild(pr);const h=pr.getBoundingClientRect().height;pr.remove();
-      const portrait=innerHeight>=innerWidth;
-      const full=portrait?Math.max(screen.height,screen.width):Math.min(screen.height,screen.width);
-      const g=Math.round(full-h);
-      root.style.setProperty('--gap',(g>6&&g<140?g:0)+'px');
-    }catch(e){}
-  }
-  addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));
-  setTimeout(fit,0);setTimeout(fit,600);
-})();
 
 // installable app: offline cache and persistent storage
 try{
