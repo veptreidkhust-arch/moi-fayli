@@ -9,8 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Файли">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
@@ -1003,7 +1002,6 @@ textarea.field{height:auto;padding:10px 14px}
 :root:not([data-mat=matte]) .pane .pbody{background-color:rgb(var(--gl) / .12)}
 
 /* if iOS leaves an unpainted strip, make it blend with the app instead of plain black/white */
-html{background:color-mix(in srgb,var(--accent) 16%,var(--bg))}
 #toast{text-align:center;line-height:1.35}
 /* ---------- sheets, menus, controls ---------- */
 .tile{width:44px;height:44px;border-radius:26%;flex:none;display:grid;place-items:center;font:700 11px var(--font);letter-spacing:.03em;color:#fff;
@@ -2926,14 +2924,6 @@ async function seed(){
   if(!S.folders.length)await seed();
   if(!set.profile)showOnb();
   render();syncInit();trAll()})();
-
-/* iOS bug (WebKit 313800): the home-screen app can start ~59pt shorter than the screen. Rotating the phone fixes it until next launch. */
-(function(){
-  function short(){return (navigator.standalone||matchMedia('(display-mode: standalone)').matches)&&innerHeight>innerWidth&&screen.height-innerHeight>20}
-  function hint(){try{if(short()){const t=$('#toast');t.innerHTML='Екран не на всю висоту (помилка iOS).<br>Поверніть телефон набік і назад.';t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,9000)}}catch(e){}}
-  setTimeout(hint,2500);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(hint,1200)});
-})();
 
 // installable app: offline cache and persistent storage
 try{
