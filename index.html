@@ -10,7 +10,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Файли">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
@@ -1004,17 +1003,6 @@ textarea.field{height:auto;padding:10px 14px}
 
 /* if iOS leaves an unpainted strip, make it blend with the app instead of plain black/white */
 #toast{text-align:center;line-height:1.35}
-
-/* ===== Neon glass: transparent surfaces, crisp outlines, accent glow ===== */
-:root[data-neo="1"]{--gl:8 10 28}
-:root[data-neo="1"] :is(.tbg,#win,.win,.pane,.cat,#sheet .panel,.onbg,.calcard){background:rgba(255,255,255,.045);background-image:none;-webkit-backdrop-filter:blur(6px) saturate(1.3);backdrop-filter:blur(6px) saturate(1.3);box-shadow:inset 0 0 0 1.3px rgba(255,255,255,.55),0 0 14px color-mix(in srgb,var(--accent) 40%,transparent),0 0 34px color-mix(in srgb,var(--accent) 16%,transparent)}
-:root[data-neo="1"] .pane .pbody{background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
-:root[data-neo="1"] :is(.tab.on .ti,.vtab.on .fico){box-shadow:inset 0 0 0 1.3px rgba(255,255,255,.7),0 0 16px var(--accent)}
-:root[data-neo="1"] .btn.pri,:root[data-neo="1"] .onbbtn{box-shadow:0 0 18px color-mix(in srgb,var(--accent) 60%,transparent)}
-:root[data-neo="1"] .fold.neo{filter:drop-shadow(0 0 3px var(--accent)) drop-shadow(0 0 10px color-mix(in srgb,var(--accent) 60%,transparent))}
-:root[data-neo="1"] .vtab .fold.neo{filter:drop-shadow(0 0 4px var(--accent))}
-
-:root[data-win="1"] .dock{display:none}
 /* ---------- sheets, menus, controls ---------- */
 .tile{width:44px;height:44px;border-radius:26%;flex:none;display:grid;place-items:center;font:700 11px var(--font);letter-spacing:.03em;color:#fff;
   background:linear-gradient(180deg,color-mix(in srgb,var(--c) 72%,#fff),var(--c));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.12),0 1px 3px rgba(0,0,0,.2);overflow:hidden}
@@ -1174,7 +1162,7 @@ const D={
 'Файл у корзині на 14 днів':['File moved to Trash for 14 days','Datei 14 Tage im Papierkorb'],'У корзині на 14 днів':['In Trash for 14 days','14 Tage im Papierkorb'],'Подію переміщено до корзини':['Event moved to Trash','Ereignis in den Papierkorb verschoben'],
 'Файли зберігатимуться в корзині 14 днів.':['Files will be kept in Trash for 14 days.','Dateien bleiben 14 Tage im Papierkorb.'],'Подію можна відновити з корзини протягом 14 днів.':['The event can be restored from Trash within 14 days.','Das Ereignis kann 14 Tage lang aus dem Papierkorb wiederhergestellt werden.'],
 'Видалено':['Deleted','Gelöscht'],
-'файлів':['files','Dateien'],'Неонове скло':['Neon glass','Neon-Glas'],'Неонове скло увімкнено':['Neon glass on','Neon-Glas an'],'Неонове скло вимкнено':['Neon glass off','Neon-Glas aus'],'Введіть електронну пошту, щоб створити профіль.':["Enter your e-mail to create a profile.", "Geben Sie Ihre E-Mail ein, um ein Profil zu erstellen."],'Електронна пошта':["E-mail", "E-Mail"],'Надіслати код':["Send code", "Code senden"],'Ми надішлемо код із 4 цифр. Файли зберігаються лише на цьому пристрої.':["We will send a 4-digit code. Files stay on this device only.", "Wir senden einen 4-stelligen Code. Dateien bleiben nur auf diesem Gerät."],'Налаштувати надсилання листів':["Set up e-mail sending", "E-Mail-Versand einrichten"],'Введіть код':["Enter your code", "Code eingeben"],'Ми надіслали 4 цифри на пошту':["We sent 4 digits to", "Wir haben 4 Ziffern gesendet an"],'Перевірка почнеться, щойно ви закінчите.':["It checks itself once you finish.", "Die Prüfung startet, sobald Sie fertig sind."],'Не прийшов код?':["Didn’t get the code?", "Code nicht erhalten?"],'Надіслати знову':["Resend", "Erneut senden"],'Надіслати знову через':["Resend in", "Erneut senden in"],'← Інша пошта':["← Different e-mail", "← Andere E-Mail"],'Перевіряємо…':["Checking…", "Wird geprüft…"],'Секунду.':["One moment.", "Einen Moment."],'Підтверджено':["Verified", "Bestätigt"],'Все готово.':["You’re all set.", "Alles bereit."],'Код підтвердження':["Verification code", "Bestätigungscode"],'Режим демо: пошту ще не підключено':["Demo mode: e-mail is not connected yet", "Demomodus: E-Mail noch nicht verbunden"],'Невірний код. Спробуйте ще раз.':["Wrong code. Try again.", "Falscher Code. Versuchen Sie es erneut."],'Код застарів. Надішліть новий.':["The code expired. Request a new one.", "Der Code ist abgelaufen. Fordern Sie einen neuen an."],'Забагато спроб. Надішліть новий код.':["Too many attempts. Request a new code.", "Zu viele Versuche. Neuen Code anfordern."],'Введіть правильну адресу пошти':["Enter a valid e-mail address", "Geben Sie eine gültige E-Mail-Adresse ein"],'Не вдалося надіслати лист. Перевірте налаштування пошти.':["Could not send the e-mail. Check the mail settings.", "E-Mail konnte nicht gesendet werden. Prüfen Sie die Einstellungen."],'Надсилання листів':["E-mail sending", "E-Mail-Versand"],'Безкоштовний сервіс EmailJS. У шаблоні листа використайте змінні {{to_email}} і {{code}}.':["Free EmailJS service. Use the variables {{to_email}} and {{code}} in the e-mail template.", "Kostenloser Dienst EmailJS. Verwenden Sie im Vorlagentext {{to_email}} und {{code}}."],'Зберегти':["Save", "Speichern"],'Збережено':["Saved", "Gespeichert"],'← Назад':["← Back", "← Zurück"],'Код надіслано знову':["Code sent again", "Code erneut gesendet"],'папка':['folder','Ordner'],'папки':['folders','Ordner'],'папок':['folders','Ordner'],'файли':['files','Dateien'],'файл':['file','Datei'],'подій:':['events:','Ereignisse:'],'весь':['all','ganz'],'день':['day','tägig'],
+'файлів':['files','Dateien'],'Введіть електронну пошту, щоб створити профіль.':["Enter your e-mail to create a profile.", "Geben Sie Ihre E-Mail ein, um ein Profil zu erstellen."],'Електронна пошта':["E-mail", "E-Mail"],'Надіслати код':["Send code", "Code senden"],'Ми надішлемо код із 4 цифр. Файли зберігаються лише на цьому пристрої.':["We will send a 4-digit code. Files stay on this device only.", "Wir senden einen 4-stelligen Code. Dateien bleiben nur auf diesem Gerät."],'Налаштувати надсилання листів':["Set up e-mail sending", "E-Mail-Versand einrichten"],'Введіть код':["Enter your code", "Code eingeben"],'Ми надіслали 4 цифри на пошту':["We sent 4 digits to", "Wir haben 4 Ziffern gesendet an"],'Перевірка почнеться, щойно ви закінчите.':["It checks itself once you finish.", "Die Prüfung startet, sobald Sie fertig sind."],'Не прийшов код?':["Didn’t get the code?", "Code nicht erhalten?"],'Надіслати знову':["Resend", "Erneut senden"],'Надіслати знову через':["Resend in", "Erneut senden in"],'← Інша пошта':["← Different e-mail", "← Andere E-Mail"],'Перевіряємо…':["Checking…", "Wird geprüft…"],'Секунду.':["One moment.", "Einen Moment."],'Підтверджено':["Verified", "Bestätigt"],'Все готово.':["You’re all set.", "Alles bereit."],'Код підтвердження':["Verification code", "Bestätigungscode"],'Режим демо: пошту ще не підключено':["Demo mode: e-mail is not connected yet", "Demomodus: E-Mail noch nicht verbunden"],'Невірний код. Спробуйте ще раз.':["Wrong code. Try again.", "Falscher Code. Versuchen Sie es erneut."],'Код застарів. Надішліть новий.':["The code expired. Request a new one.", "Der Code ist abgelaufen. Fordern Sie einen neuen an."],'Забагато спроб. Надішліть новий код.':["Too many attempts. Request a new code.", "Zu viele Versuche. Neuen Code anfordern."],'Введіть правильну адресу пошти':["Enter a valid e-mail address", "Geben Sie eine gültige E-Mail-Adresse ein"],'Не вдалося надіслати лист. Перевірте налаштування пошти.':["Could not send the e-mail. Check the mail settings.", "E-Mail konnte nicht gesendet werden. Prüfen Sie die Einstellungen."],'Надсилання листів':["E-mail sending", "E-Mail-Versand"],'Безкоштовний сервіс EmailJS. У шаблоні листа використайте змінні {{to_email}} і {{code}}.':["Free EmailJS service. Use the variables {{to_email}} and {{code}} in the e-mail template.", "Kostenloser Dienst EmailJS. Verwenden Sie im Vorlagentext {{to_email}} und {{code}}."],'Зберегти':["Save", "Speichern"],'Збережено':["Saved", "Gespeichert"],'← Назад':["← Back", "← Zurück"],'Код надіслано знову':["Code sent again", "Code erneut gesendet"],'папка':['folder','Ordner'],'папки':['folders','Ordner'],'папок':['folders','Ordner'],'файли':['files','Dateien'],'файл':['file','Datei'],'подій:':['events:','Ereignisse:'],'весь':['all','ganz'],'день':['day','tägig'],
 'Грудень':['December','Dezember'],'Неділя':['Sunday','Sonntag'],'Понеділок':['Monday','Montag'],'Вівторок':['Tuesday','Dienstag'],'Середа':['Wednesday','Mittwoch'],'Четвер':['Thursday','Donnerstag'],"П’ятниця":['Friday','Freitag'],'Субота':['Saturday','Samstag'],
 'Січень':['January','Januar'],'Лютий':['February','Februar'],'Березень':['March','März'],'Квітень':['April','April'],'Травень':['May','Mai'],'Червень':['June','Juni'],'Липень':['July','Juli'],'Серпень':['August','August'],'Вересень':['September','September'],'Жовтень':['October','Oktober'],'Листопад':['November','November'],
 'Тема, матеріал, акцент, шпалери':['Theme, material, accent, wallpaper','Design, Material, Akzent, Hintergrund'],'Змінити ім’я':['Change name','Namen ändern'],'залишаться на пристрої':['stay on the device','bleiben auf dem Gerät'],
@@ -1811,7 +1799,6 @@ let SC=null,SYNC_APPLY=false,SYNC_BUSY=false,SYNC_TIMER=null,SYNC_MSG='',SYNC_ER
 const SK='moi-faily-sync',DK='moi-faily-dirty',TK='moi-faily-tomb';
 const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const SB_DEF_URL='https://zyrbdvnenoveuuspwhpr.supabase.co';
 const syncOn=()=>!!(SC&&SC.session);
 const KIND={folders:'folder',files:'file',events:'event'},STORE={folder:'folders',file:'files',event:'events'};
 function syncMark(st,id){if(!syncOn()||SYNC_APPLY)return;const d=lsGet(DK,{});d[id]=st;lsSet(DK,d);const t=lsGet(TK,{});if(t[id]){delete t[id];lsSet(TK,t)}syncSoon()}
@@ -1910,13 +1897,10 @@ async function purgeSeeds(){
     const d=lsGet(DK,{});for(const id in d){const st=d[id];const ok=st==='folders'?S.folders.some(x=>x.id===id):st==='files'?S.files.some(x=>x.id===id):EV.some(x=>x.id===id);if(!ok)delete d[id]}lsSet(DK,d);
   }finally{SYNC_APPLY=false}}
 function syncInit(){
-  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
   SC=lsGet(SK,null);if(SC&&!SC.session)SC=null;
   evSnap();
-  if(!SC){setTimeout(()=>{try{toast('Дані лише на цьому телефоні. Увімкніть синхронізацію: Налаштування → Синхронізація')}catch(e){}},3500);return}
+  if(!SC)return;
   syncRun();
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)syncRun()});
-  addEventListener('pagehide',()=>syncRun());
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncRun()});
   addEventListener('online',()=>syncRun());
   setInterval(()=>{if(!document.hidden)syncRun()},60000)}
@@ -1934,7 +1918,7 @@ function syncBox(){
     <div class="btns"><button class="btn danger" data-a="syncout">Вийти</button><button class="btn pri" data-a="syncnow" ${SYNC_BUSY?'disabled':''}>Синхронізувати зараз</button></div>
     <p class="synchint">Зміни відправляються автоматично. Файли до 50 МБ.</p>`;
   const c=lsGet(SK,null)||{};
-  return `<input class="field" type="url" id="syU" inputmode="url" autocomplete="off" placeholder="Адреса проєкту Supabase (https://….supabase.co)" value="${esc((SC&&SC.url)||SB_DEF_URL)}" aria-label="Адреса проєкту">
+  return `<input class="field" type="url" id="syU" inputmode="url" autocomplete="off" placeholder="Адреса проєкту Supabase (https://….supabase.co)" value="${esc((SC&&SC.url)||'')}" aria-label="Адреса проєкту">
     <input class="field" type="text" id="syK" autocomplete="off" placeholder="Публічний ключ (anon public)" aria-label="Ключ">
     <input class="field" type="email" id="syE" autocomplete="username" placeholder="Електронна пошта" aria-label="Пошта">
     <input class="field" type="password" id="syP" autocomplete="current-password" placeholder="Пароль (від 6 символів)" aria-label="Пароль">
@@ -1969,7 +1953,6 @@ const I={
  share:'<path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',
  copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
  move:'<path d="M5 12h14M13 6l6 6-6 6"/>',down:'<path d="M12 4v11M7 11l5 5 5-5"/><path d="M5 20h14"/>',
- star:'<path d="M12 3.5l2.4 5.3 5.8.6-4.3 3.9 1.2 5.7L12 16.1l-5.1 2.9 1.2-5.7-4.3-3.9 5.8-.6z"/>',
  tree:'<path d="M12 3l4.5 6.5h-2.7L17.5 15H6.5l3.7-5.5H7.5z"/><path d="M12 15v5.5"/><path d="M9 20.5h6"/>',
  edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',bin:'<path d="M4.5 7h15"/><path d="M9.5 7V5.3A1.3 1.3 0 0 1 10.8 4h2.4a1.3 1.3 0 0 1 1.3 1.3V7"/><path d="M6.3 7l.9 11.3a2 2 0 0 0 2 1.7h5.6a2 2 0 0 0 2-1.7L17.7 7"/><path d="M10 10.5v6M12 10.5v6M14 10.5v6"/>',trash:'<path d="M5 7h14M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>',
  check:'<path d="m5 12 5 5 9-10"/>',close:'<path d="M6 6l12 12M18 6 6 18"/>',minus:'<path d="M5 12h14"/>',zoom:'<path d="M7 17 17 7M9 7h8v8"/>',
@@ -1987,7 +1970,7 @@ const ic=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="no
 const icf=(s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${I.folder}</svg>`;
 
 /* ---------- settings ---------- */
-const DEF={xmas:false,neo:false,lang:null,theme:'auto',mat:'glass',accent:'blue',wall:'l1',menu:null,view:'icons',nav:'lens',profile:null};
+const DEF={xmas:false,lang:null,theme:'auto',mat:'glass',accent:'blue',wall:'l1',menu:null,view:'icons',nav:'lens',profile:null};
 let set={...DEF};
 try{Object.assign(set,JSON.parse(localStorage.getItem('moi-faily-set')||'{}'))}catch(e){}
 if(set.view==='cols')set.view='catalog';
@@ -2010,7 +1993,6 @@ const GOLD={
  'gold-l':{'au-bg':'#fff1d0',au1:'#ffd166',au2:'#ff9e5e',au3:'#fff4c2',au4:'#e8b04a'},
  'gold-d':{'au-bg':'#120e08',au1:'#8f5d12',au2:'#5c2e0b',au3:'#a8801f',au4:'#3b2209'}};
 function wallHTML(kind){
-  if(set.neo)return neoWall();
   if(set.xmas)return xmasWall();
   if(!WIMG[kind])kind='l1';
   return `<div class="wp wp-img" style="background-image:url(${WIMG[kind]})"></div>`}
@@ -2062,7 +2044,6 @@ async function applyAuto(){
     const L=isDarkUI()?.62:.46,[r,g,b]=hslHex(h,s,L),lum=(.299*r+.587*g+.114*b)/255;
     root.style.setProperty('--accent',`rgb(${r} ${g} ${b})`);root.style.setProperty('--accent-ink',lum>.62?'#111':'#fff')}catch(e){}}
 function applyTheme(){
-  if(set.neo){root.setAttribute('data-theme','dark');wallLight();applyAuto();return}
   if(set.theme==='auto'){origTheme?root.setAttribute('data-theme',origTheme):root.removeAttribute('data-theme')}
   else root.setAttribute('data-theme',set.theme);
   wallLight();applyAuto()}
@@ -2074,9 +2055,9 @@ function wallLight(){
   const f=set.theme==='light'?1.25:set.theme==='dark'?-.35:dayFactor();
   const wb=set.theme==='light'?1.14:set.theme==='dark'?.5:+(.5+.64*f).toFixed(3),
         ws=set.theme==='light'?1.15:set.theme==='dark'?.88:+(.88+.27*f).toFixed(3);
-  root.style.setProperty('--wb',wb);root.style.setProperty('--ws',ws);root.dataset.wl=(set.xmas||set.neo||(wb<.85&&(isDarkUI()||!/Windows/i.test(navigator.userAgent))))?'dark':'light';root.dataset.win=/Windows/i.test(navigator.userAgent)?'1':''}
+  root.style.setProperty('--wb',wb);root.style.setProperty('--ws',ws);root.dataset.wl=(set.xmas||wb<.85)?'dark':'light'}
 function applySet(){
-  applyTheme();root.dataset.xmas=set.xmas?'1':'';root.dataset.neo=set.neo?'1':'';root.dataset.mat=set.mat;root.dataset.accent=set.accent;
+  applyTheme();root.dataset.xmas=set.xmas?'1':'';root.dataset.mat=set.mat;root.dataset.accent=set.accent;
   applyWall();applyAuto();saveSet();syncNav()}
 
 /* ---------- storage (IndexedDB, in-memory fallback) ---------- */
@@ -2137,8 +2118,6 @@ function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeou
 /* ---------- icons of folders (green, glossy) and documents ---------- */
 const FRONT='M4 27a5 5 0 0 1 5-5h23c1.6 0 2.8-.7 3.8-2l1-1.4A5 5 0 0 1 40.7 16H55a5 5 0 0 1 5 5v27a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z';
 function folderIcon(_c,mode){
-  if(set.neo){const w={xs:32,sm:26,lg:68,xl:96}[mode]||68,B='M6 12a4 4 0 0 1 4-4h12l5 5h26a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z',F='M13 21h45a2 2 0 0 1 2 2.4l-4.6 28a3 3 0 0 1-3 2.6H9z';
-    return `<svg class="fold neo" viewBox="0 0 64 58" width="${w}" height="${Math.round(w*.906)}" aria-hidden="true"><path d="${F}" fill="rgba(160,200,255,.12)"/>${[B,F].map(d=>`<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="3.2" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="1.1" stroke-linejoin="round" opacity=".9"/>`).join('')}</svg>`}
   const w={xs:32,sm:26,lg:68,xl:96}[mode]||68;
   return `<svg class="fold" viewBox="0 0 64 58" width="${w}" height="${Math.round(w*.906)}" aria-hidden="true">
     <path d="M4 10a5 5 0 0 1 5-5h14a4 4 0 0 1 3 1.4L29 9h26a5 5 0 0 1 5 5v34a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="url(#gfB)"/>
@@ -2259,7 +2238,7 @@ function settingsHTML(){
   const row=(a,i,l,s,cls='')=>`<button class="mi ${cls}" data-a="${a}">${ic(i)}<span class="mt">${l}${s?`<small>${s}</small>`:''}</span></button>`;
   return `<div class="pcard"><span class="avatar">${esc((p.name||'?').trim().charAt(0).toUpperCase())}</span><div class="pt"><div class="pn">${esc(p.name||'Без імені')}</div><div class="rm">Профіль на цьому пристрої</div></div></div>
     <div class="stats"><div class="stat"><b>${cats().length}</b><span>категорій</span></div><div class="stat"><b>${S.files.length}</b><span>файлів</span></div><div class="stat"><b>${fmt(tot)}</b><span>разом</span></div></div>
-    <div class="sech">Вигляд</div><div class="lcard">${row('appear','sliders','Вигляд і фон','Тема, матеріал, акцент, шпалери')}<button class="mi" data-a="xmas" role="switch" aria-checked="${!!set.xmas}">${ic('tree')}<span class="mt">Новорічна тема<small>${set.xmas?'Увімкнено':'Вимкнено'}</small></span><span class="tgl${set.xmas?' on':''}" aria-hidden="true"><i class="knob"></i></span></button><button class="mi" data-a="neo" role="switch" aria-checked="${!!set.neo}">${ic('star')}<span class="mt">Неонове скло<small>${set.neo?'Увімкнено':'Вимкнено'}</small></span><span class="tgl${set.neo?' on':''}" aria-hidden="true"><i class="knob"></i></span></button>${row('appearnav','grid','Стиль меню','Внизу і зліва: Glass Lens, Hop, Liquid Notch, Name Pill, Orb Jump, Rail Ball')}</div>
+    <div class="sech">Вигляд</div><div class="lcard">${row('appear','sliders','Вигляд і фон','Тема, матеріал, акцент, шпалери')}<button class="mi" data-a="xmas" role="switch" aria-checked="${!!set.xmas}">${ic('tree')}<span class="mt">Новорічна тема<small>${set.xmas?'Увімкнено':'Вимкнено'}</small></span><span class="tgl${set.xmas?' on':''}" aria-hidden="true"><i class="knob"></i></span></button>${row('appearnav','grid','Стиль меню','Внизу і зліва: Glass Lens, Hop, Liquid Notch, Name Pill, Orb Jump, Rail Ball')}</div>
     <div class="sech">Мова</div><div class="lcard">${row('langopen','grid','Мова',esc(langName(LANG)))}</div>
     <div class="sech">Синхронізація</div><div class="lcard">${row('syncopen','share','Синхронізація між пристроями',esc(syncStatus()))}</div>
     <div class="sech">Профіль</div><div class="lcard">${row('pname','edit','Змінити ім’я')}${S.files.some(f=>f.example)?row('rmex','trash','Видалити приклади файлів'):''}${row('logout','move','Вийти з профілю','Файли залишаться на пристрої','danger')}</div>`}
@@ -2812,12 +2791,9 @@ document.addEventListener('click',async e=>{
    case 'do':{const f=fileById(d.f);if(d.close)closeSheet();if(f)await ACT[d.do](f);break}
    case 'bulk':bulk(d.b);break;
    case 'tbmore':moreMenu();break;
-   case 'neo':{const t=document.querySelector('[data-a=neo] .tgl');if(t&&t._busy)break;const nx=!set.neo;
-     if(t){t._busy=true;t.classList.toggle('on',nx);tglBurst(t)}
-     setTimeout(()=>{set.neo=nx;if(nx)set.xmas=false;applySet();render();toast(nx?'Неонове скло увімкнено':'Неонове скло вимкнено')},t?520:0);break}
    case 'xmas':{const t=document.querySelector('[data-a=xmas] .tgl');if(t&&t._busy)break;const nx=!set.xmas;
      if(t){t._busy=true;t.classList.toggle('on',nx);tglBurst(t)}
-     setTimeout(()=>{set.xmas=nx;if(nx)set.neo=false;applySet();render();toast(nx?'Новорічна тема увімкнена':'Новорічну тему вимкнено')},t?520:0);break}
+     setTimeout(()=>{set.xmas=nx;applySet();render();toast(nx?'Новорічна тема увімкнена':'Новорічну тему вимкнено')},t?520:0);break}
    case 'appear':closeSheet();openAppear();break;
    case 'appearnav':closeSheet();openAppear(true);break;
    case 'set':set[d.k]=d.v;applySet();syncAppear();break;
@@ -2948,19 +2924,6 @@ async function seed(){
   if(!S.folders.length)await seed();
   if(!set.profile)showOnb();
   render();syncInit();trAll()})();
-
-/* Neon glass theme: dark abstract arcs, clear-outline transparent UI, accent glow */
-function neoWall(){
-  const arc=(cx,cy,r,c1,c2,w)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#nf${c1})"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="url(#nr${c2})" stroke-width="${w}"/>`;
-  return `<div class="wp"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
-  <radialGradient id="nfb" cx=".5" cy=".12" r=".9"><stop offset="0" stop-color="#1a4bd6"/><stop offset=".6" stop-color="#0a1f78"/><stop offset="1" stop-color="#050a2e"/></radialGradient>
-  <radialGradient id="nfp" cx=".5" cy=".1" r=".95"><stop offset="0" stop-color="#a62cf0"/><stop offset=".5" stop-color="#4b0f93"/><stop offset="1" stop-color="#12052f"/></radialGradient>
-  <linearGradient id="nrb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6fa8ff" stop-opacity="0"/><stop offset=".5" stop-color="#cfe2ff"/><stop offset="1" stop-color="#6fa8ff" stop-opacity="0"/></linearGradient>
-  <linearGradient id="nrp" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#d37bff" stop-opacity="0"/><stop offset=".6" stop-color="#e6a8ff"/><stop offset="1" stop-color="#d37bff" stop-opacity="0"/></linearGradient>
-  <filter id="nbl"><feGaussianBlur stdDeviation="14"/></filter></defs>
-  <rect width="1200" height="800" fill="#02020a"/>
-  <g filter="url(#nbl)" opacity=".6"><ellipse cx="760" cy="40" rx="420" ry="150" fill="#8a1fe0"/></g>
-  ${arc(1180,-180,820,'p','p',3)}${arc(980,1180,780,'b','b',3)}${arc(560,1420,640,'b','b',2.5)}</svg></div>`}
 
 // installable app: offline cache and persistent storage
 try{
