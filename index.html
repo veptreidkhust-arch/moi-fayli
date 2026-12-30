@@ -18,7 +18,7 @@
 :root{
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,system-ui,"Segoe UI",Roboto,sans-serif;
   --bg:#e6ecf5;
-  --gl:255 255 255; --ga:.22; --gas:.40; --blur:24px; --sat:180%; --spec:1;
+  --gl:255 255 255; --ga:.10; --gas:.22; --blur:24px; --sat:180%; --spec:1;
   --hi-a:.9; --edge-a:.6;
   --glass:rgb(var(--gl) / var(--ga)); --glass-strong:rgb(var(--gl) / var(--gas));
   --hi:rgb(255 255 255 / calc(var(--hi-a) * var(--spec))); --edge:rgb(255 255 255 / calc(var(--edge-a) * var(--spec)));
@@ -51,7 +51,7 @@
 :root[data-accent="red"]{--accent:#ff3b30}
 :root[data-accent="orange"]{--accent:#ff8a00}
 :root[data-accent="green"]{--accent:#12c954}
-:root[data-accent="graphite"]{--accent:#8e97a8}
+:root[data-accent="white"]{--accent:#fff;--accent-ink:#111;--accent-t:#9aa3b2}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -999,8 +999,8 @@ textarea.field{height:auto;padding:10px 14px}
 /* Liquid Glass = truly transparent glass (matte keeps the frosted grain) */
 :root:not([data-mat=matte]) :is(.pane,.onbc .onbg,.onb-mail,.calcard,#sheet .panel){background-image:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 40%);background-blend-mode:normal;-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7)}
 :root:not([data-mat=matte]) .pane .pbody{background-image:none;background:rgba(255,255,255,.05)}
-:root:not([data-mat=matte]) .pane{background-color:rgb(var(--gl) / .16)}
-:root:not([data-mat=matte]) .pane .pbody{background-color:rgb(var(--gl) / .12)}
+:root:not([data-mat=matte]) .pane{background-color:rgb(var(--gl) / .08)}
+:root:not([data-mat=matte]) .pane .pbody{background-color:rgb(var(--gl) / .05)}
 
 /* if iOS leaves an unpainted strip, make it blend with the app instead of plain black/white */
 #toast{text-align:center;line-height:1.35}
@@ -1995,6 +1995,7 @@ const icf=(s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="cur
 const DEF={xmas:false,neo:false,lang:null,theme:'auto',mat:'glass',accent:'blue',wall:'l1',menu:null,view:'icons',nav:'lens',profile:null};
 let set={...DEF};
 try{Object.assign(set,JSON.parse(localStorage.getItem('moi-faily-set')||'{}'))}catch(e){}
+if(set.accent==='graphite')set.accent='white';
 if(set.view==='cols')set.view='catalog';
 const saveSet=()=>{try{localStorage.setItem('moi-faily-set',JSON.stringify(set))}catch(e){}};
 const origTheme=root.getAttribute('data-theme');
@@ -2591,8 +2592,8 @@ function moreMenu(){
   modal(h,{pop:true})}
 
 /* ---------- appearance panel ---------- */
-const ACC={blue:'#0a8cff',purple:'#b84dff',pink:'#ff2d95',red:'#ff3b30',orange:'#ff8a00',green:'#12c954',graphite:'#8e97a8'};
-const ACN={blue:'Синій',purple:'Фіолетовий',pink:'Рожевий',red:'Червоний',orange:'Помаранчевий',green:'Зелений',graphite:'Графітовий',auto:'З шпалер'};
+const ACC={blue:'#0a8cff',purple:'#b84dff',pink:'#ff2d95',red:'#ff3b30',orange:'#ff8a00',green:'#12c954',white:'#ffffff'};
+const ACN={blue:'Синій',purple:'Фіолетовий',pink:'Рожевий',red:'Червоний',orange:'Помаранчевий',green:'Зелений',white:'Білий',auto:'З шпалер'};
 const WALLSOLD=[['time','Динамічні'],['day','День'],['dusk','Захід'],['night','Ніч'],['aurora','Аврора'],['waves','Хвилі'],['lake-l','Озеро · світле'],['lake-d','Озеро · темне'],['gold-l','Золото · світле'],['gold-d','Золото · темне']];
 const WALLS=[['l1','Світла 1'],['l2','Світла 2'],['l3','Світла 3'],['l4','Світла 4'],['d3','Темна 3']];
 let CW={};try{CW=JSON.parse(localStorage.getItem('moi-faily-cw')||'{}')}catch(e){}
