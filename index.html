@@ -1013,6 +1013,8 @@ textarea.field{height:auto;padding:10px 14px}
 :root[data-neo="1"] .btn.pri,:root[data-neo="1"] .onbbtn{box-shadow:0 0 18px color-mix(in srgb,var(--accent) 60%,transparent)}
 :root[data-neo="1"] .fold.neo{filter:drop-shadow(0 0 3px var(--accent)) drop-shadow(0 0 10px color-mix(in srgb,var(--accent) 60%,transparent))}
 :root[data-neo="1"] .vtab .fold.neo{filter:drop-shadow(0 0 4px var(--accent))}
+
+:root[data-win="1"] .dock{display:none}
 /* ---------- sheets, menus, controls ---------- */
 .tile{width:44px;height:44px;border-radius:26%;flex:none;display:grid;place-items:center;font:700 11px var(--font);letter-spacing:.03em;color:#fff;
   background:linear-gradient(180deg,color-mix(in srgb,var(--c) 72%,#fff),var(--c));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.12),0 1px 3px rgba(0,0,0,.2);overflow:hidden}
@@ -2072,7 +2074,7 @@ function wallLight(){
   const f=set.theme==='light'?1.25:set.theme==='dark'?-.35:dayFactor();
   const wb=set.theme==='light'?1.14:set.theme==='dark'?.5:+(.5+.64*f).toFixed(3),
         ws=set.theme==='light'?1.15:set.theme==='dark'?.88:+(.88+.27*f).toFixed(3);
-  root.style.setProperty('--wb',wb);root.style.setProperty('--ws',ws);root.dataset.wl=(set.xmas||set.neo||wb<.85)?'dark':'light'}
+  root.style.setProperty('--wb',wb);root.style.setProperty('--ws',ws);root.dataset.wl=(set.xmas||set.neo||(wb<.85&&(isDarkUI()||!/Windows/i.test(navigator.userAgent))))?'dark':'light';root.dataset.win=/Windows/i.test(navigator.userAgent)?'1':''}
 function applySet(){
   applyTheme();root.dataset.xmas=set.xmas?'1':'';root.dataset.neo=set.neo?'1':'';root.dataset.mat=set.mat;root.dataset.accent=set.accent;
   applyWall();applyAuto();saveSet();syncNav()}
