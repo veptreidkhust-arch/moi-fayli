@@ -1,6 +1,6 @@
 // Network-first for the page, cache-first for everything else: opens offline too.
 // Change CACHE when you publish a new version so phones pick it up.
-const CACHE='moi-faily-1798452640';
+const CACHE='moi-faily-1798634504';
 const FILES=['./','index.html','manifest.webmanifest','pdf.min.js','pdf.worker.min.js','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
