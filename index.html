@@ -1533,9 +1533,11 @@ async function onbSendCode(){
       body:JSON.stringify({service_id:c.service,template_id:c.template,user_id:c.key,template_params:{to_email:ONB.email,email:ONB.email,code:ONB.code,app:'Мої файли'}})});
     if(!res.ok)throw new Error(await res.text())
   }catch(e){toast('Не вдалося надіслати лист. Перевірте налаштування пошти.')}}
+const ONB_ALLOW=['vep.treidkhust@gmail.com','molnar1997@ukr.net'];
 function onbSend(){
   const v=(document.getElementById('onbMail')||{}).value;const m=(v||'').trim().toLowerCase();
   if(!mailOk(m)){toast('Введіть правильну адресу пошти');const i=document.getElementById('onbMail');if(i)i.focus();return}
+  if(ONB_ALLOW.length&&!ONB_ALLOW.includes(m)){toast('Ця адреса не має доступу');return}
   ONB.email=m;onbStep('code','#onbCode');onbSendCode()}
 function onbCfgSave(){
   const g=id=>(document.getElementById(id)||{value:''}).value.trim();
