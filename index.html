@@ -1996,6 +1996,7 @@ const I={
  select:'<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/>'
 };
 const ic=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+const catGlyph=(n,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CSYM[(CKEY.find(r=>r[0].test(n||''))||[0,'bookmark'])[1]]}</svg>`;
 const icf=(s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${I.folder}</svg>`;
 
 /* ---------- settings ---------- */
@@ -2316,8 +2317,8 @@ function vorbDraw(vb,o){
   orb.style.transform=`translate(${(vb.offsetWidth-ORB.Y*s+o.lift).toFixed(1)}px,${o.y.toFixed(1)}px) scale(${(1-o.sq).toFixed(3)},${(1+o.sq).toFixed(3)})`;
   vorbShape(vb,o.y,ORB.D*s*(1-.6*Math.min(1,o.lift/(24*s))))}
 function vorbIcon(vb,a,pop){
-  const oi=vb.querySelector('.oi'),o=vb._vo,key=a.classList.contains('add')?'add':'folder';if(!oi||o.icon===key)return;o.icon=key;
-  oi.innerHTML=key==='add'?ic('plus',24):icf(24);
+  const oi=vb.querySelector('.oi'),o=vb._vo,fo=folderById(a.dataset.id),key=a.classList.contains('add')?'add':'f'+(fo?fo.id+fo.name:'');if(!oi||o.icon===key)return;o.icon=key;
+  oi.innerHTML=key==='add'?ic('plus',24):catGlyph(fo&&fo.name,24);
   if(pop){oi.classList.remove('pop');void oi.offsetWidth;oi.classList.add('pop')}}
 function vorbOff(vb){const o=vb._vo;if(o){cancelAnimationFrame(o.raf);o.raf=0;o.y=null;o.icon=null}
   const bg=vb.querySelector('.tbg');if(bg){bg.style.maskImage='';bg.style.webkitMaskImage=''}}
