@@ -2039,7 +2039,7 @@ let set={...DEF};
 try{Object.assign(set,JSON.parse(localStorage.getItem('moi-faily-set')||'{}'))}catch(e){}
 if(set.accent==='graphite')set.accent='white';
 if(set.view==='cols')set.view='catalog';
-const saveSet=()=>{try{localStorage.setItem('moi-faily-set',JSON.stringify(set))}catch(e){}};
+const saveSet=()=>{try{localStorage.setItem('moi-faily-set',JSON.stringify(set));const p=set.profile;if(p&&p.email){const k=JSON.parse(localStorage.getItem('moi-faily-pk')||'{}');k[p.email.toLowerCase()]={name:p.name,photo:p.photo||null};localStorage.setItem('moi-faily-pk',JSON.stringify(k))}}catch(e){}};
 const origTheme=root.getAttribute('data-theme');
 const S={folders:[],files:[],trash:[],tab:'home',loc:{t:'home'},q:'',sort:'name',dir:1,sel:new Set(),multi:false,w:'open',max:false,lp:false,drag:null};
 const T={};let idb=null,sheetResolve=null,pvUrl=null,tt,lastSky='';
@@ -2793,7 +2793,8 @@ function onbFinal(){
   const n=nameFromMail(ONB.email);
   onbBusy=true;$('#toast').hidden=true;
   const fin=()=>{
-    set.profile={name:n,email:ONB.email,created:Date.now()};saveSet();
+    let old={};try{old=JSON.parse(localStorage.getItem('moi-faily-pk')||'{}')[ONB.email.toLowerCase()]||{}}catch(e){}
+    set.profile={name:old.name||n,photo:old.photo||null,email:ONB.email,created:Date.now()};saveSet();
     $('#onb').hidden=true;$('#onb').innerHTML='';document.body.classList.remove('onboarding');onbBusy=false;
     S.tab='home';S.loc={t:'home'};render();syncNav();toast('Вітаємо, '+n+'!')};
   window.scrollTo(0,0);const ob=$('#onb');if(ob)ob.scrollTop=0;
